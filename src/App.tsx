@@ -1,0 +1,476 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { Menu, X, ArrowRight, Leaf, Cpu, Users, Briefcase, Shield, Landmark, Globe } from 'lucide-react';
+
+const FadeIn: React.FC<{ children: React.ReactNode, delay?: number, className?: string }> = ({ children, delay = 0, className = "" }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-100px" }}
+    transition={{ duration: 0.8, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+const ParallaxImage = ({ src, alt, className = "" }: { src: string, alt: string, className?: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+  
+  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+
+  return (
+    <div ref={ref} className={`relative overflow-hidden ${className}`}>
+      <motion.div style={{ y }} className="absolute inset-0 w-full h-full origin-center scale-[1.2]">
+        <img
+          src={src}
+          alt={alt}
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          referrerPolicy="no-referrer"
+        />
+      </motion.div>
+      <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500"></div>
+    </div>
+  );
+};
+
+const SpecialParallaxBackground = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+
+  return (
+    <div ref={ref} className="absolute right-0 top-0 w-full md:w-1/2 h-full opacity-20 pointer-events-none overflow-hidden">
+      <motion.div style={{ y }} className="absolute inset-0 w-full h-full scale-[1.3]">
+        <img 
+          src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop" 
+          alt="Coating" 
+          className="w-full h-full object-cover"
+          style={{ WebkitMaskImage: 'linear-gradient(to right, transparent, black)' }}
+          referrerPolicy="no-referrer"
+        />
+      </motion.div>
+    </div>
+  );
+};
+
+export default function App() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { scrollY } = useScroll();
+  const heroY = useTransform(scrollY, [0, 1000], [0, 400]);
+  const heroOpacity = useTransform(scrollY, [0, 800], [1, 0]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-base text-ink font-sans selection:bg-secondary selection:text-white">
+      {/* Navbar */}
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+          <div className={`font-bold tracking-widest text-lg transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>
+            CORDIAS COOPERATIVE
+          </div>
+          
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex gap-8">
+            {['About', 'Services', 'Special', 'Membership', 'Contact'].map((item) => (
+              <a key={item} href={`#${item.toLowerCase()}`} className={`text-sm tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+                {item.toUpperCase()}
+              </a>
+            ))}
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button 
+            className="md:hidden z-50"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? (
+              <X className={isScrolled || isMobileMenuOpen ? 'text-ink' : 'text-white'} />
+            ) : (
+              <Menu className={isScrolled ? 'text-ink' : 'text-white'} />
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Menu */}
+      <motion.div 
+        initial={false}
+        animate={{ opacity: isMobileMenuOpen ? 1 : 0, pointerEvents: isMobileMenuOpen ? 'auto' : 'none' }}
+        className="fixed inset-0 bg-white z-40 flex flex-col justify-center items-center gap-8"
+      >
+        {['About', 'Services', 'Special', 'Membership', 'Contact'].map((item) => (
+          <a 
+            key={item} 
+            href={`#${item.toLowerCase()}`} 
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors"
+          >
+            {item.toUpperCase()}
+          </a>
+        ))}
+      </motion.div>
+
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden bg-black">
+        <motion.div 
+          className="absolute inset-0 z-0"
+          style={{ y: heroY, opacity: heroOpacity }}
+        >
+          <img 
+            src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=2041&auto=format&fit=crop" 
+            alt="Forest Landscape" 
+            className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+          />
+          <div className="absolute inset-0 bg-primary/40 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-base"></div>
+        </motion.div>
+        
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto mt-20">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-6 text-balance"
+          >
+            人とひとを繋ぐ拠点<br className="hidden md:block" />
+          </motion.h1>
+          <motion.p 
+
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="text-white/90 text-lg md:text-xl tracking-widest font-light mt-8"
+          >
+            一般社団法人コーディアス・コーポレーティブ
+          </motion.p>
+        </div>
+        
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.5 }}
+          className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/70"
+        >
+          <span className="text-xs tracking-widest uppercase">Scroll</span>
+          <div className="w-[1px] h-12 bg-white/30 overflow-hidden">
+            <motion.div 
+              animate={{ y: [0, 48] }} 
+              transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
+              className="w-full h-1/2 bg-white"
+            />
+          </div>
+        </motion.div>
+      </section>
+
+      {/* About Us */}
+      <section id="about" className="py-32 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <FadeIn>
+            <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">About Us</h2>
+            <h3 className="text-3xl md:text-4xl font-medium text-primary mb-12">理念とビジョン</h3>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <div className="text-lg md:text-xl leading-loose text-ink/80 font-light text-balance space-y-12">
+              <p>
+                私たちは、地域に眠る資源を再び動かし、<br className="hidden md:block" />
+                「地域が持続的に豊かになる仕組み」 をつくる協働型プラットフォームです。
+              </p>
+              <div className="space-y-8 text-left inline-block">
+                <div>
+                  <h4 className="font-medium text-primary text-xl mb-2">1．地域資源の再生と循環</h4>
+                  <p className="text-base md:text-lg text-ink/70">
+                    耕作放棄地、森林資源、空き家など、<br className="hidden md:block" />
+                    地域に埋もれた資源を再生し、循環させ、価値を生み出す。
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-medium text-primary text-xl mb-2">2．技術と人材の融合</h4>
+                  <p className="text-base md:text-lg text-ink/70">
+                    ドローン、コーティング技術、法務など、<br className="hidden md:block" />
+                    多様な専門性を持つメンバーが協働し、地域課題を技術で解決する。
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-medium text-primary text-xl mb-2">3．地域とともに育つ経済モデルの創出</h4>
+                  <p className="text-base md:text-lg text-ink/70">
+                    地域の人々が参加し、学び、働き、<br className="hidden md:block" />
+                    地域全体が豊かになる仕組み をつくる。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Core Services */}
+      <section id="services" className="py-32 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-20">
+              <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Core Services</h2>
+              <h3 className="text-3xl md:text-4xl font-medium text-primary">主要5事業</h3>
+              <p className="mt-4 text-ink/60 tracking-wider">会員様限定のプレミアムサービス</p>
+            </div>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {[
+              {
+                title: "耕作放棄地の活用",
+                desc: "田んぼ、畑を事業者から委託した\n1区画からのオーナー畑制度\n有機農法利用。農具、肥料フリー貸出し",
+                img: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop",
+                icon: <Leaf className="w-6 h-6" />
+              },
+              {
+                title: "ドローン事業",
+                desc: "ライセンス習得後のビジネス・マッチング\n実践に必要な法令座学と実技の指導\n初めての方には、\nライセンス習得の資格講座最短3日",
+                img: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=2000&auto=format&fit=crop",
+                icon: <Cpu className="w-6 h-6" />
+              },
+              {
+                title: "森林浴 / 里山事業",
+                desc: "自然との共生、心身のリトリート。豊かな森を活用し、人々の健康増進と環境保全を両立させます。",
+                img: "https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2000&auto=format&fit=crop",
+                icon: <Leaf className="w-6 h-6" />
+              },
+              {
+                title: "人材育成",
+                desc: "次世代を担うリーダーの輩出。実践的な社員研修や起業支援を通じて、社会に貢献する人材を育成します。",
+                img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop",
+                icon: <Users className="w-6 h-6" />
+              },
+              {
+                title: "経営コンサルタント",
+                desc: "合理的かつ持続可能なビジネスモデルの構築。環境に配慮した経営戦略の立案から実行までをサポートします。",
+                img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop",
+                icon: <Briefcase className="w-6 h-6" />
+              }
+            ].map((service, idx) => (
+              <FadeIn key={idx} delay={idx * 0.1} className={idx === 4 ? "md:col-span-2 lg:col-span-1" : ""}>
+                <div className="group cursor-pointer h-full flex flex-col">
+                  <ParallaxImage 
+                    src={service.img} 
+                    alt={service.title} 
+                    className="aspect-[4/3] mb-6 rounded-sm" 
+                  />
+                  <div className="flex items-start gap-4 flex-1">
+                    <div className="text-secondary mt-1">{service.icon}</div>
+                    <div>
+                      <h4 className="text-xl font-medium text-primary mb-3">{service.title}</h4>
+                      <p className="text-ink/70 leading-relaxed text-sm whitespace-pre-line">{service.desc}</p>
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Special Business */}
+      <section id="special" className="py-32 px-6 bg-primary text-white relative overflow-hidden">
+        <SpecialParallaxBackground />
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="max-w-2xl">
+            <FadeIn>
+              <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Special Business</h2>
+              <h3 className="text-3xl md:text-5xl font-medium mb-8 leading-tight">コーティング事業</h3>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <p className="text-xl md:text-2xl font-light mb-6 text-white/90">
+                美しさと機能性を、あらゆる空間へ。
+              </p>
+              <p className="text-white/70 leading-loose mb-10">
+                カーコーティングから、室内空間の抗菌・防汚バリアまで。<br />
+                最先端のコーティング技術で、大切な資産を守り、<br />
+                快適で衛生的な環境を提供します。
+              </p>
+              <ul className="space-y-4 mb-12">
+                {['次世代カーコーティング', '室内空間バリア（抗菌・抗ウイルス）', '外壁・設備の防汚コーティング'].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-white/80">
+                    <Shield className="w-5 h-5 text-secondary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <button className="group flex items-center gap-4 text-sm tracking-widest uppercase border-b border-secondary pb-2 hover:text-secondary transition-colors">
+                詳細を見る
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-2" />
+              </button>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* Strengths */}
+      <section id="strengths" className="py-32 px-6 bg-ink/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <FadeIn>
+              <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Our Strengths</h2>
+              <h3 className="text-3xl md:text-4xl font-medium text-primary">当団体の強み</h3>
+              <p className="mt-4 text-ink/60 tracking-wider">地域と全国を結ぶ、確かなネットワークと実績</p>
+            </FadeIn>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "曙会静岡支部",
+                desc: "地域社会の発展と文化の継承を目的とする「曙会」の静岡支部として、地元に根ざした活動を展開しています。",
+                icon: <Users className="w-8 h-8" />
+              },
+              {
+                title: "原地区の評議会・新嘗祭メンバー",
+                desc: "地域の伝統行事である新嘗祭や評議会の中核メンバーとして参画。地域住民との深い信頼関係を築いています。",
+                icon: <Landmark className="w-8 h-8" />
+              },
+              {
+                title: "ドローン協会立ち上げと全国展開",
+                desc: "ドローン協会の設立を主導し、全国規模での支部展開を実現。最先端技術の普及と人材育成を牽引しています。",
+                icon: <Globe className="w-8 h-8" />
+              }
+            ].map((strength, idx) => (
+              <FadeIn key={idx} delay={idx * 0.1} className="h-full">
+                <div className="bg-white p-10 h-full rounded-sm shadow-sm border border-ink/5 hover:border-secondary/30 transition-colors group">
+                  <div className="text-secondary mb-6 bg-secondary/10 w-16 h-16 flex items-center justify-center rounded-full group-hover:scale-110 transition-transform">
+                    {strength.icon}
+                  </div>
+                  <h4 className="text-xl font-medium text-primary mb-4">{strength.title}</h4>
+                  <p className="text-ink/70 leading-relaxed text-sm">{strength.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Membership */}
+      <section id="membership" className="py-32 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <FadeIn>
+            <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Membership</h2>
+            <h3 className="text-3xl md:text-4xl font-medium text-primary mb-8">会員制度のご案内</h3>
+            <p className="text-ink/70 leading-relaxed mb-16 max-w-2xl mx-auto">
+              コーディアス・コーポレーティブでは、私たちの理念に賛同し、<br className="hidden md:block" />
+              共に持続可能な未来を創るパートナー（会員）を募集しています。
+            </p>
+          </FadeIn>
+
+          <div className="grid md:grid-cols-3 gap-8 text-left">
+            {[
+              { title: "優先アクセス", desc: "主要5事業のサービスを優先的かつ特別価格でご利用いただけます。" },
+              { title: "限定イベント", desc: "会員限定のセミナー、視察ツアー、交流イベントへご招待します。" },
+              { title: "マッチング", desc: "会員同士のビジネスマッチングや、新たな協業の機会を提供します。" }
+            ].map((benefit, idx) => (
+              <FadeIn key={idx} delay={idx * 0.1}>
+                <div className="bg-white p-8 rounded-sm shadow-sm border border-ink/5 h-full hover:shadow-md transition-shadow">
+                  <div className="text-secondary font-bold text-2xl mb-4">0{idx + 1}.</div>
+                  <h4 className="text-lg font-medium text-primary mb-3">{benefit.title}</h4>
+                  <p className="text-ink/70 text-sm leading-relaxed">{benefit.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          
+          <FadeIn delay={0.4}>
+            <div className="mt-16">
+              <button className="bg-primary text-white px-10 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors">
+                入会について詳しく見る
+              </button>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-32 px-6 bg-white">
+        <div className="max-w-3xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-16">
+              <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Contact</h2>
+              <h3 className="text-3xl md:text-4xl font-medium text-primary">お問い合わせ</h3>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.2}>
+            <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-2">
+                  <label className="text-xs tracking-widest text-ink/60 uppercase">Name</label>
+                  <input type="text" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs tracking-widest text-ink/60 uppercase">Email</label>
+                  <input type="email" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs tracking-widest text-ink/60 uppercase">Subject</label>
+                <select className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors text-ink/80">
+                  <option>事業に関するお問い合わせ</option>
+                  <option>入会に関するお問い合わせ</option>
+                  <option>その他のお問い合わせ</option>
+                </select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs tracking-widest text-ink/60 uppercase">Message</label>
+                <textarea rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="お問い合わせ内容をご記入ください"></textarea>
+              </div>
+              <div className="pt-4 text-center">
+                <button type="submit" className="bg-primary text-white px-12 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors inline-flex items-center gap-2">
+                  送信する
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </form>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-ink text-white/60 py-16 px-6">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-end">
+          <div>
+            <h2 className="text-2xl font-medium text-white mb-6 tracking-widest">CORDIAS COOPERATIVE</h2>
+            <p className="text-sm leading-loose mb-6">
+              一般社団法人コーディアス・コーポレーティブ<br />
+              自然とテクノロジーの融合、持続可能な未来の共創
+            </p>
+            <div className="flex gap-6 text-sm tracking-widest">
+              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+          </div>
+          <div className="md:text-right text-sm">
+            <p>&copy; {new Date().getFullYear()} Cordias Cooperative. All Rights Reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
