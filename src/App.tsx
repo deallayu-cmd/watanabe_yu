@@ -355,8 +355,8 @@ export default function App() {
                 icon: <Landmark className="w-8 h-8" />
               },
               {
-                title: "ドローン協会立ち上げと全国展開",
-                desc: "ドローン協会の設立を主導し、全国規模での支部展開を実現。最先端技術の普及と人材育成を牽引しています。",
+                title: "ドローン・イノベーション",
+                desc: "当社施設内と耕作放棄地を室内外の練習場として完備\nライセンス習得後のビジネス・マッチング\nを共に進める事業者、パートナーを募っています。",
                 icon: <Globe className="w-8 h-8" />
               }
             ].map((strength, idx) => (
@@ -386,26 +386,109 @@ export default function App() {
             </p>
           </FadeIn>
 
-          <div className="grid md:grid-cols-3 gap-8 text-left">
-            {[
-              { title: "優先アクセス", desc: "主要5事業のサービスを優先的かつ特別価格でご利用いただけます。" },
-              { title: "限定イベント", desc: "会員限定のセミナー、視察ツアー、交流イベントへご招待します。" },
-              { title: "マッチング", desc: "会員同士のビジネスマッチングや、新たな協業の機会を提供します。" }
-            ].map((benefit, idx) => (
-              <FadeIn key={idx} delay={idx * 0.1}>
-                <div className="bg-white p-8 rounded-sm shadow-sm border border-ink/5 h-full hover:shadow-md transition-shadow">
-                  <div className="text-secondary font-bold text-2xl mb-4">0{idx + 1}.</div>
-                  <h4 className="text-lg font-medium text-primary mb-3">{benefit.title}</h4>
-                  <p className="text-ink/70 text-sm leading-relaxed">{benefit.desc}</p>
-                </div>
-              </FadeIn>
-            ))}
+          <div className="mb-20">
+            <h4 className="text-xl font-medium text-primary mb-8 border-b border-ink/10 pb-4 inline-block">入会特典</h4>
+            <div className="grid md:grid-cols-2 gap-6 text-left">
+              {[
+                { title: "事務所、設備利用", desc: "事務所、設備の利用が可能です。" },
+                { title: "年一回の相談", desc: "年一回の無料相談が可能。経営、IT、技術等ジャンル問わず相談可能。適切な会員、支援機関の紹介も行います。" },
+                { title: "講習会、交流会参加", desc: "月一回から二回程度の講習会を開催（一回目は無料）。年二回程度の交流会（有償）に参加できます。" },
+                { title: "Webサイト等掲載", desc: "希望により会員向けサイト、公開サイトに掲載します。" },
+                { title: "入会時紹介", desc: "入会時会報に紹介を掲載します。" },
+              ].map((benefit, idx) => (
+                <FadeIn key={idx} delay={idx * 0.1}>
+                  <div className="bg-white p-6 rounded-sm shadow-sm border border-ink/5 h-full">
+                    <h5 className="text-md font-bold text-primary mb-2 flex items-center">
+                      <span className="text-secondary mr-2">✓</span>
+                      {benefit.title}
+                    </h5>
+                    <p className="text-ink/70 text-sm leading-relaxed">{benefit.desc}</p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-xl font-medium text-primary mb-8 border-b border-ink/10 pb-4 inline-block">会員価格のご案内</h4>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+              {[
+                { 
+                  title: "耕作放棄地", 
+                  enrollment: "¥45,000", 
+                  monthly: "¥15,000",
+                  features: [
+                    "IDカード発行・タオル or 帽子",
+                    "レクチャー（注意事項など）",
+                    "2回/月 レクチャー（状況を報告）",
+                    "農耕器具貸出・フォローアップ"
+                  ]
+                },
+                { 
+                  title: "ドローン", 
+                  enrollment: "¥45,000", 
+                  monthly: "¥15,000",
+                  features: [
+                    "IDカード発行・タオル or 帽子",
+                    "レクチャー（注意事項など）",
+                    "2回/月 座学・実技指導",
+                    "セミナー参加無料（会員割引）、サーバー機能"
+                  ]
+                },
+                { 
+                  title: "人材育成", 
+                  enrollment: "¥60,000", 
+                  monthly: "¥15,000",
+                  features: [
+                    "IDカード発行・タオル or 帽子",
+                    "ヒヤリング（個別対応）",
+                    "2回/月 1回1.5時間",
+                    "相談（10:00〜15:00）"
+                  ]
+                },
+                { 
+                  title: "経営コンサル", 
+                  enrollment: "¥60,000", 
+                  monthly: "¥15,000",
+                  features: [
+                    "IDカード発行・タオル or 帽子",
+                    "ヒヤリング（個別対応）",
+                    "2回/月 1回1.5時間",
+                    "相談（10:00〜15:00）"
+                  ]
+                }
+              ].map((plan, idx) => (
+                <FadeIn key={idx} delay={idx * 0.1}>
+                  <div className="bg-white p-6 rounded-sm shadow-sm border border-ink/10 h-full flex flex-col hover:border-secondary/50 transition-colors">
+                    <h5 className="text-lg font-bold text-primary mb-4 text-center pb-4 border-b border-ink/5">{plan.title}</h5>
+                    <div className="mb-6 space-y-2">
+                      <div className="flex justify-between items-end">
+                        <span className="text-xs text-ink/60">入会金</span>
+                        <span className="text-xl font-medium text-primary">{plan.enrollment}</span>
+                      </div>
+                      <div className="flex justify-between items-end">
+                        <span className="text-xs text-ink/60">月額</span>
+                        <span className="text-xl font-medium text-secondary">{plan.monthly}</span>
+                      </div>
+                    </div>
+                    <ul className="space-y-3 text-sm text-ink/80 flex-grow">
+                      {plan.features.map((feature, fIdx) => (
+                        <li key={fIdx} className="flex items-start">
+                          <span className="text-secondary mr-2 text-xs mt-1">■</span>
+                          <span className="leading-tight">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
           </div>
           
           <FadeIn delay={0.4}>
             <div className="mt-16">
               <button className="bg-primary text-white px-10 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors">
-                入会について詳しく見る
+                入会申し込み
               </button>
             </div>
           </FadeIn>
