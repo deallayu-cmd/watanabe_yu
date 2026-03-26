@@ -252,7 +252,7 @@ export default function App() {
               },
               {
                 title: "森林浴 / 里山事業",
-                desc: "自然との共生、心身のリトリート。豊かな森を活用し、人々の健康増進と環境保全を両立させます。",
+                desc: "森林ウオーキングの先で\n森の中で木々を見上げる森ぼっこ\n自然との調和、ストレスから開放\nそんなひとときの休憩地",
                 img: "https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2000&auto=format&fit=crop",
                 icon: <Leaf className="w-6 h-6" />
               },
