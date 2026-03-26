@@ -257,14 +257,14 @@ export default function App() {
                 icon: <Leaf className="w-6 h-6" />
               },
               {
-                title: "人材育成",
-                desc: "次世代を担うリーダーの輩出。実践的な社員研修や起業支援を通じて、社会に貢献する人材を育成します。",
+                title: "STEP UP支援",
+                desc: "これから企業で働く社員への人材育成\n社団法人での起業トライアル・支援",
                 img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop",
                 icon: <Users className="w-6 h-6" />
               },
               {
                 title: "経営コンサルタント",
-                desc: "合理的かつ持続可能なビジネスモデルの構築。環境に配慮した経営戦略の立案から実行までをサポートします。",
+                desc: "現場の組織マネジメント\nビジネス・コンサル、法務を\nそれぞれ年1回の訪問サポートいたします。",
                 img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop",
                 icon: <Briefcase className="w-6 h-6" />
               }
@@ -302,15 +302,20 @@ export default function App() {
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-xl md:text-2xl font-light mb-6 text-white/90">
-                美しさと機能性を、あらゆる空間へ。
+                ボディコーティングのサービスをいつまでも安心して<br />
+                綺麗に維持できるように
               </p>
               <p className="text-white/70 leading-loose mb-10">
-                カーコーティングから、室内空間の抗菌・防汚バリアまで。<br />
-                最先端のコーティング技術で、大切な資産を守り、<br />
-                快適で衛生的な環境を提供します。
+                カーコーティング専門店の天然オリジナル素材を使用し、<br />
+                すべての工程を手作業で丁寧に仕上げています。<br />
+                愛車の美しさを守り抜く、こだわりのサービスを提供します。
               </p>
               <ul className="space-y-4 mb-12">
-                {['次世代カーコーティング', '室内空間バリア（抗菌・抗ウイルス）', '外壁・設備の防汚コーティング'].map((item, i) => (
+                {[
+                  '天然カルナバロウ1号配合のオリジナル素材',
+                  '車の定期メンテナンス・サブスクサービス',
+                  '室内空間バリア（抗菌・抗ウィルス）'
+                ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/80">
                     <Shield className="w-5 h-5 text-secondary" />
                     <span>{item}</span>
@@ -341,12 +346,12 @@ export default function App() {
             {[
               {
                 title: "曙会静岡支部",
-                desc: "地域社会の発展と文化の継承を目的とする「曙会」の静岡支部として、地元に根ざした活動を展開しています。",
+                desc: "地域社会への貢献と全国への発展を目的とする\n「曙会」の静岡支部として、地元に根ざした活動を展開しています。",
                 icon: <Users className="w-8 h-8" />
               },
               {
-                title: "原地区の評議会・新嘗祭メンバー",
-                desc: "地域の伝統行事である新嘗祭や評議会の中核メンバーとして参画。地域住民との深い信頼関係を築いています。",
+                title: "原地区評議会との連携",
+                desc: "評議会名「新嘗祭」のメンバーとして\n地域の米づくりや空き家を活用した活動を\n共に進めていきます。",
                 icon: <Landmark className="w-8 h-8" />
               },
               {
@@ -361,7 +366,7 @@ export default function App() {
                     {strength.icon}
                   </div>
                   <h4 className="text-xl font-medium text-primary mb-4">{strength.title}</h4>
-                  <p className="text-ink/70 leading-relaxed text-sm">{strength.desc}</p>
+                  <p className="text-ink/70 leading-relaxed text-sm whitespace-pre-line">{strength.desc}</p>
                 </div>
               </FadeIn>
             ))}
