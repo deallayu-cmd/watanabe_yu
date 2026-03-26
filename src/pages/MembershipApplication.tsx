@@ -41,7 +41,7 @@ export default function MembershipApplication() {
               <div className="space-y-4">
                 <h4 className="text-lg font-medium text-primary border-b border-ink/10 pb-2">希望プラン</h4>
                 <div className="grid grid-cols-2 gap-4">
-                  {['耕作放棄地', 'ドローン', '人材育成', '経営コンサル'].map((plan) => (
+                  {['耕作放棄地', 'ドローン', 'STEP UP支援', '経営コンサル'].map((plan) => (
                     <label key={plan} className="flex items-center gap-3 p-4 border border-ink/10 rounded-sm cursor-pointer hover:border-secondary/50 transition-colors">
                       <input type="radio" name="plan" value={plan} className="text-secondary focus:ring-secondary" />
                       <span className="text-sm">{plan}</span>
