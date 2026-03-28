@@ -88,7 +88,7 @@ export default function Home() {
           
           {/* Desktop Nav */}
           <nav className="hidden md:flex gap-8 items-center">
-            {['About', 'Services', 'Special', 'Membership', 'Contact'].map((item) => (
+            {['About', 'Services', 'Membership', 'Contact'].map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} className={`text-sm tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
                 {item.toUpperCase()}
               </a>
@@ -118,7 +118,7 @@ export default function Home() {
         animate={{ opacity: isMobileMenuOpen ? 1 : 0, pointerEvents: isMobileMenuOpen ? 'auto' : 'none' }}
         className="fixed inset-0 bg-white z-40 flex flex-col justify-center items-center gap-8"
       >
-        {['About', 'Services', 'Special', 'Membership', 'Contact'].map((item) => (
+        {['About', 'Services', 'Membership', 'Contact'].map((item) => (
           <a 
             key={item} 
             href={`#${item.toLowerCase()}`} 
@@ -199,6 +199,10 @@ export default function Home() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <div className="text-lg md:text-xl leading-loose text-ink/80 font-light text-balance space-y-12">
+              <p className="text-2xl md:text-3xl font-medium text-primary leading-relaxed">
+                人とひとを繋ぐ<br />
+                ～心から～
+              </p>
               <p>
                 私たちは、地域に眠る資源を再び動かし、<br className="hidden md:block" />
                 「地域が持続的に豊かになる仕組み」 をつくる協働型プラットフォームです。
