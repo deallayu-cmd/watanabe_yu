@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { Menu, X, ArrowRight, Leaf, Cpu, Users, Briefcase, Shield, Landmark, Globe } from 'lucide-react';
+import { Menu, X, ArrowRight, Leaf, Cpu, Users, Briefcase, Shield, Landmark, Globe, MapPin, Train, Car, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const FadeIn: React.FC<{ children: React.ReactNode, delay?: number, className?: string }> = ({ children, delay = 0, className = "" }) => (
@@ -82,25 +82,44 @@ export default function Home() {
       {/* Navbar */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-          <div className={`font-bold tracking-widest text-lg transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>
-            CORDIAS COOPERATIVE
-          </div>
+          <a href="#top" className={`flex items-center gap-3 transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>
+            <img 
+              src="/phoenix-logo.png" 
+              alt="鳳凰ロゴ" 
+              className="w-10 h-10 object-contain"
+              onError={(e) => {
+                // フォールバック: 画像が見つからない場合は非表示
+                (e.target as HTMLImageElement).style.display = 'none';
+              }}
+            />
+            <div className="flex flex-col">
+              <span className="text-[10px] md:text-xs font-medium tracking-widest leading-tight">一般社団法人</span>
+              <span className="font-bold tracking-widest text-sm md:text-base leading-tight">コーディアス・コーポレィティブ</span>
+            </div>
+          </a>
           
           {/* Desktop Nav */}
-          <nav className="hidden md:flex gap-8 items-center">
-            {['About', 'Services', 'Membership', 'Contact'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} className={`text-sm tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
-                {item.toUpperCase()}
-              </a>
-            ))}
-            <Link to="/membership-application" className={`text-sm tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
-              入会申し込み
-            </Link>
+          <nav className="hidden lg:flex gap-4 xl:gap-8 items-center">
+            <a href="#top" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+              TOP
+            </a>
+            <a href="#services" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+              事業案内
+            </a>
+            <a href="#membership" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+              会員制度
+            </a>
+            <a href="#company" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+              会社案内
+            </a>
+            <a href="#contact" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+              お問い合わせ/お申込み
+            </a>
           </nav>
 
           {/* Mobile Menu Toggle */}
           <button 
-            className="md:hidden z-50"
+            className="lg:hidden z-50"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (
@@ -118,23 +137,21 @@ export default function Home() {
         animate={{ opacity: isMobileMenuOpen ? 1 : 0, pointerEvents: isMobileMenuOpen ? 'auto' : 'none' }}
         className="fixed inset-0 bg-white z-40 flex flex-col justify-center items-center gap-8"
       >
-        {['About', 'Services', 'Membership', 'Contact'].map((item) => (
-          <a 
-            key={item} 
-            href={`#${item.toLowerCase()}`} 
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors"
-          >
-            {item.toUpperCase()}
-          </a>
-        ))}
-        <Link 
-          to="/membership-application" 
-          onClick={() => setIsMobileMenuOpen(false)}
-          className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors"
-        >
-          入会申し込み
-        </Link>
+        <a href="#top" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors">
+          TOP
+        </a>
+        <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors">
+          事業案内
+        </a>
+        <a href="#membership" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors">
+          会員制度
+        </a>
+        <a href="#company" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors">
+          会社案内
+        </a>
+        <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors">
+          お問い合わせ/お申込み
+        </a>
       </motion.div>
 
       {/* Hero Section */}
@@ -169,7 +186,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.8 }}
             className="text-white/90 text-lg md:text-xl tracking-widest font-light mt-8"
           >
-            一般社団法人コーディアス・コーポレーティブ
+            一般社団法人コーディアス・コーポレィティブ
           </motion.p>
         </div>
         
@@ -194,19 +211,24 @@ export default function Home() {
       <section id="about" className="py-32 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">About Us</h2>
-            <h3 className="text-3xl md:text-4xl font-medium text-primary mb-12">理念とビジョン</h3>
+            <div className="flex flex-col items-center justify-center mb-16">
+              <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">About Us</h2>
+              <h3 className="text-3xl md:text-4xl font-medium text-primary mb-6">理念とビジョン</h3>
+              <div className="w-12 h-[1px] bg-secondary/50"></div>
+            </div>
           </FadeIn>
           <FadeIn delay={0.2}>
             <div className="text-lg md:text-xl leading-loose text-ink/80 font-light text-balance space-y-12">
-              <p className="text-2xl md:text-3xl font-medium text-primary leading-relaxed">
-                人とひとを繋ぐ<br />
-                ～心から～
-              </p>
-              <p>
-                私たちは、地域に眠る資源を再び動かし、<br className="hidden md:block" />
-                「地域が持続的に豊かになる仕組み」 をつくる協働型プラットフォームです。
-              </p>
+              <div className="space-y-8">
+                <p className="text-2xl md:text-3xl font-medium text-primary tracking-[0.15em] leading-relaxed">
+                  <span className="text-xl md:text-2xl text-secondary tracking-[0.2em] mb-3 inline-block">心からの・・・</span><br />
+                  人とひとの繋がり
+                </p>
+                <p>
+                  私たちは、地域に眠る資源を再び動かし、<br className="hidden md:block" />
+                  「地域が持続的に豊かになる仕組み」 をつくる協働型プラットフォームです。
+                </p>
+              </div>
               <div className="space-y-8 text-left inline-block">
                 <div>
                   <h4 className="font-medium text-primary text-xl mb-2">1．地域資源の再生と循環</h4>
@@ -230,6 +252,37 @@ export default function Home() {
                   </p>
                 </div>
               </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Quick Links */}
+      <section className="pt-20 pb-10 px-6 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <FadeIn>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <a 
+                href="#membership" 
+                className="flex flex-col items-center justify-center p-8 bg-ink/5 rounded-sm hover:bg-secondary/10 transition-colors group border border-transparent hover:border-secondary/30"
+              >
+                <Users className="w-8 h-8 text-secondary mb-4 group-hover:scale-110 transition-transform" />
+                <span className="text-xl font-medium text-primary tracking-widest">会員</span>
+              </a>
+              <a 
+                href="#strengths" 
+                className="flex flex-col items-center justify-center p-8 bg-ink/5 rounded-sm hover:bg-secondary/10 transition-colors group border border-transparent hover:border-secondary/30"
+              >
+                <Briefcase className="w-8 h-8 text-secondary mb-4 group-hover:scale-110 transition-transform" />
+                <span className="text-xl font-medium text-primary tracking-widest">協賛企業</span>
+              </a>
+              <a 
+                href="#special" 
+                className="flex flex-col items-center justify-center p-8 bg-ink/5 rounded-sm hover:bg-secondary/10 transition-colors group border border-transparent hover:border-secondary/30"
+              >
+                <Shield className="w-8 h-8 text-secondary mb-4 group-hover:scale-110 transition-transform" />
+                <span className="text-xl font-medium text-primary tracking-widest">コーティング事業</span>
+              </a>
             </div>
           </FadeIn>
         </div>
@@ -365,8 +418,8 @@ export default function Home() {
                 icon: <Landmark className="w-8 h-8" />
               },
               {
-                title: "ドローン・イノベーション",
-                desc: "当社施設内と耕作放棄地を室内外の練習場として完備\nライセンス習得後のビジネス・マッチング\nを共に進める事業者、パートナーを募っています。",
+                title: "三者連携",
+                desc: "行政・地元・専門家・実働部隊が揃った「実行可能な体制」である\n地主・地域住民、\n行政・自治体、\n学校・教育機関",
                 icon: <Globe className="w-8 h-8" />
               }
             ].map((strength, idx) => (
@@ -391,7 +444,7 @@ export default function Home() {
             <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Membership</h2>
             <h3 className="text-3xl md:text-4xl font-medium text-primary mb-8">会員制度のご案内</h3>
             <p className="text-ink/70 leading-relaxed mb-16 max-w-2xl mx-auto">
-              コーディアス・コーポレーティブでは、私たちの理念に賛同し、<br className="hidden md:block" />
+              コーディアス・コーポレィティブでは、私たちの理念に賛同し、<br className="hidden md:block" />
               共に持続可能な未来を創るパートナー（会員）を募集しています。
             </p>
           </FadeIn>
@@ -498,8 +551,111 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Company Profile */}
+      <section id="company" className="py-32 px-6 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-20">
+              <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Company</h2>
+              <h3 className="text-3xl md:text-4xl font-medium text-primary mb-8">会社案内</h3>
+            </div>
+          </FadeIn>
+
+          <div className="grid lg:grid-cols-2 gap-16">
+            <FadeIn delay={0.1}>
+              <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm border border-ink/5 h-full">
+                <h4 className="text-xl font-medium text-primary mb-8 border-b border-ink/10 pb-4">会社概要</h4>
+                <dl className="divide-y divide-ink/10">
+                  <div className="py-5 flex flex-col sm:flex-row sm:gap-4">
+                    <dt className="w-32 font-medium text-ink/70 shrink-0">法人名</dt>
+                    <dd className="text-ink">一般社団法人コーディアス・コーポレィティブ</dd>
+                  </div>
+                  <div className="py-5 flex flex-col sm:flex-row sm:gap-4">
+                    <dt className="w-32 font-medium text-ink/70 shrink-0">代表理事</dt>
+                    <dd className="text-ink">横井一樹</dd>
+                  </div>
+                  <div className="py-5 flex flex-col sm:flex-row sm:gap-4">
+                    <dt className="w-32 font-medium text-ink/70 shrink-0">設立年月日</dt>
+                    <dd className="text-ink">2026年2月6日</dd>
+                  </div>
+                  <div className="py-5 flex flex-col sm:flex-row sm:gap-4">
+                    <dt className="w-32 font-medium text-ink/70 shrink-0">所在地</dt>
+                    <dd className="text-ink">〒410-0007 静岡県沼津市西沢田 724-1</dd>
+                  </div>
+                  <div className="py-5 flex flex-col sm:flex-row sm:gap-4">
+                    <dt className="w-32 font-medium text-ink/70 shrink-0">メール</dt>
+                    <dd className="text-ink">info@cordias.com</dd>
+                  </div>
+                </dl>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.2}>
+              <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm border border-ink/5 h-full">
+                <h4 className="text-xl font-medium text-primary mb-8 border-b border-ink/10 pb-4">アクセス</h4>
+                <div className="space-y-8">
+                  <div>
+                    <h5 className="font-bold text-ink mb-2 flex items-center gap-2">
+                      <MapPin className="w-5 h-5 text-secondary" />
+                      所在地
+                    </h5>
+                    <p className="text-ink/80 text-sm pl-7 mb-4">〒410-0007 静岡県沼津市西沢田 724-1</p>
+                    <div className="w-full h-64 bg-ink/5 rounded-sm overflow-hidden mt-4">
+                      <iframe 
+                        src="https://maps.google.com/maps?q=静岡県沼津市西沢田724-1&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style={{ border: 0 }} 
+                        allowFullScreen 
+                        loading="lazy" 
+                        referrerPolicy="no-referrer-when-downgrade"
+                        title="Google Maps - 所在地"
+                      ></iframe>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h5 className="font-bold text-ink mb-3 flex items-center gap-2">
+                      <Train className="w-5 h-5 text-secondary" />
+                      公共交通機関をご利用の場合
+                    </h5>
+                    <ul className="space-y-3 text-sm text-ink/80 pl-7">
+                      <li className="flex flex-col gap-1">
+                        <span className="font-medium text-ink">JR 沼津駅よりバス利用</span>
+                        <span className="text-ink/60">→ 「西沢田」または周辺停留所で下車、徒歩圏内</span>
+                      </li>
+                      <li className="flex flex-col gap-1">
+                        <span className="font-medium text-ink">JR 片浜駅からタクシー利用</span>
+                        <span className="text-ink/60">→ 約 10〜15 分程度</span>
+                      </li>
+                    </ul>
+                    <p className="text-xs text-ink/60 mt-4 pl-7 leading-relaxed">
+                      ※周辺は住宅地・農地が混在するエリアのため、<br className="hidden sm:block" />
+                      初めてお越しの際は地図アプリの利用をおすすめします。
+                    </p>
+                  </div>
+
+                  <div>
+                    <h5 className="font-bold text-ink mb-3 flex items-center gap-2">
+                      <Car className="w-5 h-5 text-secondary" />
+                      自動車でお越しの場合
+                    </h5>
+                    <ul className="space-y-2 text-sm text-ink/80 list-disc list-inside pl-7">
+                      <li>東名高速「沼津 IC」より約 20 分</li>
+                      <li>新東名「長泉沼津 IC」より約 25 分</li>
+                      <li>国道 1 号線・国道 414 号線からアクセス良好</li>
+                      <li>敷地内に駐車スペースあり（大型車両も相談可）</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
       {/* Contact */}
-      <section id="contact" className="py-32 px-6 bg-white">
+      <section id="contact" className="py-32 px-6">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-center mb-16">
@@ -547,9 +703,22 @@ export default function Home() {
       <footer className="bg-ink text-white/60 py-16 px-6">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-end">
           <div>
-            <h2 className="text-2xl font-medium text-white mb-6 tracking-widest">CORDIAS COOPERATIVE</h2>
+            <div className="flex items-center gap-3 mb-6">
+              <img 
+                src="/phoenix-logo.png" 
+                alt="鳳凰ロゴ" 
+                className="w-12 h-12 object-contain brightness-0 invert"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).style.display = 'none';
+                }}
+              />
+              <div className="flex flex-col">
+                <span className="text-xs font-medium tracking-widest leading-tight text-white/80">一般社団法人</span>
+                <span className="text-xl font-bold tracking-widest text-white leading-tight">コーディアス・コーポレィティブ</span>
+              </div>
+            </div>
             <p className="text-sm leading-loose mb-6">
-              一般社団法人コーディアス・コーポレーティブ<br />
+              一般社団法人コーディアス・コーポレィティブ<br />
               
             </p>
             <div className="flex gap-6 text-sm tracking-widest">
