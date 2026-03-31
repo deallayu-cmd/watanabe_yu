@@ -254,34 +254,10 @@ export default function Home() {
               </div>
             </div>
           </FadeIn>
-        </div>
-      </section>
-
-      {/* Quick Links */}
-      <section className="pt-20 pb-10 px-6 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <a 
-                href="#membership" 
-                className="flex flex-col items-center justify-center p-8 bg-ink/5 rounded-sm hover:bg-secondary/10 transition-colors group border border-transparent hover:border-secondary/30"
-              >
-                <Users className="w-8 h-8 text-secondary mb-4 group-hover:scale-110 transition-transform" />
-                <span className="text-xl font-medium text-primary tracking-widest">会員</span>
-              </a>
-              <a 
-                href="#strengths" 
-                className="flex flex-col items-center justify-center p-8 bg-ink/5 rounded-sm hover:bg-secondary/10 transition-colors group border border-transparent hover:border-secondary/30"
-              >
-                <Briefcase className="w-8 h-8 text-secondary mb-4 group-hover:scale-110 transition-transform" />
-                <span className="text-xl font-medium text-primary tracking-widest">協賛企業</span>
-              </a>
-              <a 
-                href="#special" 
-                className="flex flex-col items-center justify-center p-8 bg-ink/5 rounded-sm hover:bg-secondary/10 transition-colors group border border-transparent hover:border-secondary/30"
-              >
-                <Shield className="w-8 h-8 text-secondary mb-4 group-hover:scale-110 transition-transform" />
-                <span className="text-xl font-medium text-primary tracking-widest">コーティング事業</span>
+          <FadeIn delay={0.4}>
+            <div className="mt-16 text-center">
+              <a href="#contact" className="inline-block bg-primary text-white px-10 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors">
+                お問い合わせ
               </a>
             </div>
           </FadeIn>
@@ -350,6 +326,19 @@ export default function Home() {
               </FadeIn>
             ))}
           </div>
+
+          <FadeIn delay={0.4}>
+            <div className="mt-16 text-center">
+              <a 
+                href="https://docs.google.com/forms/d/e/1FAIpQLScI_lJlyRhmI0pZbG3t_X-Et3u3D_2dDr6ONtUKeMDmqw-iVQ/viewform?usp=sharing&ouid=114321986410928329798" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="inline-block bg-primary text-white px-10 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors"
+              >
+                入会申し込み
+              </a>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -409,7 +398,7 @@ export default function Home() {
             {[
               {
                 title: "曙会静岡支部",
-                desc: "地域社会への貢献と全国への発展を目的とする\n「曙会」の静岡支部として、地元に根ざした活動を展開しています。",
+                desc: "全国規模で活動する\n地域・社会貢献活動を行っている団体です。\n当法人は曙会の静岡支部として活動しています\n詳しくはお問い合わせください。",
                 icon: <Users className="w-8 h-8" />
               },
               {
@@ -540,14 +529,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-          
-          <FadeIn delay={0.4}>
-            <div className="mt-16">
-              <Link to="/membership-application" className="inline-block bg-primary text-white px-10 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors">
-                入会申し込み
-              </Link>
-            </div>
-          </FadeIn>
         </div>
       </section>
 
@@ -723,7 +704,7 @@ export default function Home() {
             </p>
             <div className="flex gap-6 text-sm tracking-widest">
               <Link to="/company-profile" className="hover:text-white transition-colors"></Link>
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
             </div>
           </div>
