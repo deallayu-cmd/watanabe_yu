@@ -94,7 +94,7 @@ export default function Home() {
             />
             <div className="flex flex-col">
               <span className="text-[10px] md:text-xs font-medium tracking-widest leading-tight">一般社団法人</span>
-              <span className="font-bold tracking-widest text-sm md:text-base leading-tight">コーディアス・コーポレィティブ</span>
+              <span className="font-bold tracking-widest text-sm md:text-base leading-tight">コーディアス・コーポレーティブ</span>
             </div>
           </a>
           
@@ -110,7 +110,7 @@ export default function Home() {
               会員制度
             </a>
             <a href="#company" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
-              会社案内
+              法人案内
             </a>
             <a href="#contact" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
               お問い合わせ/お申込み
@@ -147,7 +147,7 @@ export default function Home() {
           会員制度
         </a>
         <a href="#company" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors">
-          会社案内
+          法人案内
         </a>
         <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-light tracking-widest text-primary hover:text-secondary transition-colors">
           お問い合わせ/お申込み
@@ -186,7 +186,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.8 }}
             className="text-white/90 text-lg md:text-xl tracking-widest font-light mt-8"
           >
-            一般社団法人コーディアス・コーポレィティブ
+            一般社団法人コーディアス・コーポレーティブ
           </motion.p>
         </div>
         
@@ -433,7 +433,7 @@ export default function Home() {
             <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Membership</h2>
             <h3 className="text-3xl md:text-4xl font-medium text-primary mb-8">会員制度のご案内</h3>
             <p className="text-ink/70 leading-relaxed mb-16 max-w-2xl mx-auto">
-              コーディアス・コーポレィティブでは、私たちの理念に賛同し、<br className="hidden md:block" />
+              コーディアス・コーポレーティブでは、私たちの理念に賛同し、<br className="hidden md:block" />
               共に持続可能な未来を創るパートナー（会員）を募集しています。
             </p>
           </FadeIn>
@@ -538,18 +538,18 @@ export default function Home() {
           <FadeIn>
             <div className="text-center mb-20">
               <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Company</h2>
-              <h3 className="text-3xl md:text-4xl font-medium text-primary mb-8">会社案内</h3>
+              <h3 className="text-3xl md:text-4xl font-medium text-primary mb-8">法人案内</h3>
             </div>
           </FadeIn>
 
           <div className="grid lg:grid-cols-2 gap-16">
             <FadeIn delay={0.1}>
               <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm border border-ink/5 h-full">
-                <h4 className="text-xl font-medium text-primary mb-8 border-b border-ink/10 pb-4">会社概要</h4>
+                <h4 className="text-xl font-medium text-primary mb-8 border-b border-ink/10 pb-4">法人概要</h4>
                 <dl className="divide-y divide-ink/10">
                   <div className="py-5 flex flex-col sm:flex-row sm:gap-4">
                     <dt className="w-32 font-medium text-ink/70 shrink-0">法人名</dt>
-                    <dd className="text-ink">一般社団法人コーディアス・コーポレィティブ</dd>
+                    <dd className="text-ink">一般社団法人コーディアス・コーポレーティブ</dd>
                   </div>
                   <div className="py-5 flex flex-col sm:flex-row sm:gap-4">
                     <dt className="w-32 font-medium text-ink/70 shrink-0">代表理事</dt>
@@ -695,11 +695,11 @@ export default function Home() {
               />
               <div className="flex flex-col">
                 <span className="text-xs font-medium tracking-widest leading-tight text-white/80">一般社団法人</span>
-                <span className="text-xl font-bold tracking-widest text-white leading-tight">コーディアス・コーポレィティブ</span>
+                <span className="text-xl font-bold tracking-widest text-white leading-tight">コーディアス・コーポレーティブ</span>
               </div>
             </div>
             <p className="text-sm leading-loose mb-6">
-              一般社団法人コーディアス・コーポレィティブ<br />
+              一般社団法人コーディアス・コーポレーティブ<br />
               
             </p>
             <div className="flex gap-6 text-sm tracking-widest">

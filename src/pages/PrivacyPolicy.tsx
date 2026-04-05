@@ -32,63 +32,132 @@ export default function PrivacyPolicy() {
         </FadeIn>
 
         <FadeIn delay={0.2}>
-          <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm border border-ink/5 space-y-8 text-ink/80 leading-relaxed">
-            <p>
-              一般社団法人コーディアス・コーポレィティブ（以下「当法人」）は、以下のとおり個人情報保護方針を定め、個人情報保護の仕組みを構築し、全従業員に個人情報保護の重要性の認識と取組みを徹底させることにより、個人情報の保護を推進致します。
-            </p>
+          <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm border border-ink/5 space-y-10 text-ink/80 leading-relaxed">
+            <div className="space-y-4">
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">個人情報保護方針</h4>
+              <p>
+                一般社団法人コーディアス・コーポレーティブ（以下「当法人」）は、会員・利用者・事業者・関係者の皆様からお預かりする個人情報および肖像に関する情報を適切に保護し、安心してサービスをご利用いただくため、以下の方針を定め、これを遵守します。
+              </p>
+            </div>
 
             <section className="space-y-4">
-              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">1. 個人情報の管理</h4>
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">1. 法令等の遵守</h4>
               <p>
-                当法人は、会員様およびお問い合わせいただいた皆様の個人情報を正確かつ最新の状態に保ち、個人情報への不正アクセス・紛失・破損・改ざん・漏洩などを防止するため、セキュリティシステムの維持・管理体制の整備・社員教育の徹底等の必要な措置を講じ、安全対策を実施し個人情報の厳重な管理を行ないます。
+                当法人は、個人情報の保護に関する法律その他関連法令、ガイドラインを遵守し、適切な管理と運用を行います。
               </p>
             </section>
 
             <section className="space-y-4">
-              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">2. 個人情報の利用目的</h4>
-              <p>
-                お預かりした個人情報は、当法人からのご連絡や業務のご案内、ご質問に対する回答として、電子メールや資料のご送付に利用いたします。また、当法人が提供する各種事業（耕作放棄地再生、ドローン活用、コーティング事業等）の円滑な運営のために利用する場合があります。
-              </p>
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">2. 取得する情報と利用目的</h4>
+              <div className="space-y-6">
+                <div>
+                  <h5 className="font-medium text-ink mb-2">（1）取得する情報</h5>
+                  <p className="mb-2">当法人は、以下の情報を必要な範囲で取得します。</p>
+                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                    <li>氏名、住所、電話番号、メールアドレス、生年月日、所属、資格情報</li>
+                    <li>事業者の設備・スタッフ情報、サービス利用履歴、申込書記載内容</li>
+                    <li>イベント・講習会等で撮影された写真・動画、その他サービス提供に必要な情報</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 className="font-medium text-ink mb-2">（2）利用目的</h5>
+                  <p className="mb-2">取得した情報は、以下の目的のために利用します。</p>
+                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                    <li>当法人サービスの提供・運営、会員管理、事業者登録、本人確認</li>
+                    <li>連絡、通知、請求、支払い処理、事業改善、統計資料の作成</li>
+                    <li>イベント・講習会等の記録、広報活動、法令に基づく対応</li>
+                  </ul>
+                </div>
+              </div>
             </section>
 
             <section className="space-y-4">
-              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">3. 個人情報の第三者への開示・提供の禁止</h4>
-              <p>
-                当法人は、お預かりした個人情報を適切に管理し、次のいずれかに該当する場合を除き、個人情報を第三者に開示いたしません。
-              </p>
-              <ul className="list-disc pl-5 space-y-2">
-                <li>ご本人の同意がある場合</li>
-                <li>ご本人が希望されるサービスを行なうために当法人が業務を委託する業者に対して開示する場合</li>
-                <li>法令に基づき開示することが必要である場合</li>
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">3. 写真・動画の撮影および利用について</h4>
+              <div className="space-y-6">
+                <div>
+                  <h5 className="font-medium text-ink mb-2">（1）イベント・講習会等での撮影</h5>
+                  <p className="mb-2">
+                    当法人が主催するイベント、講習会、農地体験、ドローン講習、炭化実演等において、記録・広報・安全管理のために写真・動画を撮影する場合があります。<br />
+                    撮影の際は、以下のいずれかの方法で参加者に明示します。
+                  </p>
+                  <ul className="list-disc pl-5 space-y-1 text-sm">
+                    <li>会場掲示、受付での説明</li>
+                    <li>申込書での事前同意、口頭での案内</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 className="font-medium text-ink mb-2">（2）オプトイン（事前同意が必要な場合）</h5>
+                  <p className="mb-2">以下の用途では、本人の明確な同意（オプトイン）を得た場合のみ利用します。</p>
+                  <ul className="list-decimal pl-5 space-y-1 text-sm">
+                    <li>個人が特定できる形での広告・販促物への掲載</li>
+                    <li>Webサイト・SNSでの個別紹介</li>
+                    <li>メディア取材への協力</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 className="font-medium text-ink mb-2">（3）オプトアウト（拒否できる権利）</h5>
+                  <p className="mb-2">
+                    以下の用途では、参加者は事前または当日その場で撮影拒否（オプトアウト）ができます。<br />
+                    <span className="text-sm bg-base px-3 py-2 rounded mt-2 inline-block border border-ink/5">
+                      対象例：イベント全体の記録写真、背景として映り込む可能性のある撮影、会員向け報告資料等の内部利用
+                    </span>
+                  </p>
+                  <p className="text-sm mt-3">
+                    オプトアウトを希望する場合は、①受付での申告 ②撮影スタッフへの直接の申し出 ③事前メールでの連絡、などによりスタッフが対応し、会場での案内などを行います。オプトアウト者が識別できるよう、名札・リストバンド等で配慮する場合があります。
+                  </p>
+                </div>
+                <div>
+                  <h5 className="font-medium text-ink mb-2">（4）肖像権への配慮</h5>
+                  <ul className="list-decimal pl-5 space-y-1 text-sm">
+                    <li>本人が特定される写真・動画は、目的外利用を行いません。</li>
+                    <li>不適切な利用が判明した場合、速やかに削除・非公開措置を行います。</li>
+                    <li>未成年者の撮影・利用には、保護者の同意を必須とします。</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section className="space-y-4">
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">4. 個人情報の第三者提供</h4>
+              <p className="mb-2">当法人は、以下の場合を除き、本人の同意なく第三者に提供しません。</p>
+              <ul className="list-decimal pl-5 space-y-1 text-sm">
+                <li>法令に基づく場合</li>
+                <li>生命・身体・財産の保護のために必要な場合</li>
+                <li>業務委託先に必要な範囲で提供する場合（秘密保持契約を締結）</li>
               </ul>
             </section>
 
             <section className="space-y-4">
-              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">4. 個人情報の安全対策</h4>
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">5. 安全管理措置</h4>
+              <p className="mb-2">当法人は、個人情報の漏えい、滅失、毀損を防止するため、以下の措置を講じます。</p>
+              <ul className="list-disc pl-5 space-y-1 text-sm">
+                <li>アクセス権限の管理、パスワード管理の徹底</li>
+                <li>セキュリティ対策済みサーバーの利用、業務委託先の監督</li>
+                <li>紙媒体の施錠管理・廃棄ルールの徹底</li>
+              </ul>
+            </section>
+
+            <section className="space-y-4">
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">6. 個人情報の開示・訂正・削除</h4>
+              <p className="mb-2">本人からの請求に応じ、法令に基づき以下の対応を行います。</p>
+              <ul className="list-disc pl-5 space-y-1 text-sm">
+                <li>開示、訂正・追加・削除</li>
+                <li>利用停止・消去、第三者提供の停止</li>
+              </ul>
+            </section>
+
+            <section className="space-y-4">
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">7. 継続的改善</h4>
               <p>
-                当法人は、個人情報の正確性及び安全性確保のために、セキュリティに万全の対策を講じています。
+                当法人は、個人情報保護の取り組みを継続的に見直し、改善します。
               </p>
             </section>
 
             <section className="space-y-4">
-              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">5. ご本人の照会</h4>
-              <p>
-                ご本人の個人情報の照会・修正・削除などをご希望される場合には、ご本人であることを確認の上、対応させていただきます。
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">6. 法令、規範の遵守と見直し</h4>
-              <p>
-                当法人は、保有する個人情報に関して適用される日本の法令、その他規範を遵守するとともに、本ポリシーの内容を適宜見直し、その改善に努めます。
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">お問い合わせ</h4>
+              <h4 className="text-xl font-medium text-primary border-b border-ink/10 pb-2">8. お問い合わせ窓口</h4>
               <p>
                 当法人の個人情報の取扱に関するお問い合せは下記までご連絡ください。<br /><br />
-                一般社団法人コーディアス・コーポレィティブ<br />
+                一般社団法人コーディアス・コーポレーティブ<br />
                 <Link to="/#contact" className="text-secondary hover:underline">お問い合わせフォーム</Link>よりご連絡ください。
               </p>
             </section>
