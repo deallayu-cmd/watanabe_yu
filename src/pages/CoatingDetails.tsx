@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Info } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowLeft, Info, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const FadeIn: React.FC<{ children: React.ReactNode, delay?: number, className?: string, direction?: 'up' | 'down' | 'left' | 'right' }> = ({ children, delay = 0, className = "", direction = 'up' }) => {
@@ -21,6 +21,29 @@ const FadeIn: React.FC<{ children: React.ReactNode, delay?: number, className?: 
     >
       {children}
     </motion.div>
+  );
+};
+
+const SpecialParallaxBackground = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+
+  return (
+    <div ref={ref} className="absolute right-0 top-0 w-full md:w-1/2 h-full opacity-20 pointer-events-none overflow-hidden">
+      <motion.div style={{ y }} className="absolute inset-0 w-full h-full scale-[1.3]">
+        <img 
+          src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop" 
+          alt="Coating" 
+          className="w-full h-full object-cover"
+          style={{ WebkitMaskImage: 'linear-gradient(to right, transparent, black)' }}
+          referrerPolicy="no-referrer"
+        />
+      </motion.div>
+    </div>
   );
 };
 
@@ -49,27 +72,52 @@ export default function CoatingDetails() {
       </header>
 
       {/* Main Content */}
-      <main className="pt-32 pb-32 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
+      <main className="pt-32 pb-32">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
             <FadeIn>
               <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Coating Service</h2>
               <h3 className="text-3xl md:text-4xl font-medium text-white">車のコーティングサービス</h3>
-              <p className="mt-4 text-white/60 tracking-wider">愛車の美しさを守り抜く、こだわりのサービスを提供します</p>
             </FadeIn>
           </div>
+        </div>
 
-          <div className="max-w-3xl mx-auto text-center mb-20">
-            <FadeIn>
-              <h4 className="text-2xl font-medium mb-6 text-white">定期的なプロのメンテナンス</h4>
-              <p className="text-white/70 leading-loose">
-                当社の洗車・コーティングのサービスを定期的に受けられるようになります！(要予約)<br /><br />
-                ボディの最高級の艶と輝きを、長く保ちたい方には必見のサービスです。<br />
-                熟練の職人が手作業で丁寧に施工することで、車本来の美しさを引き出します。
-              </p>
-            </FadeIn>
+        <section className="py-24 px-6 bg-zinc-950 text-white relative overflow-hidden mb-20 border-y border-white/5">
+          <SpecialParallaxBackground />
+          
+          <div className="max-w-7xl mx-auto relative z-10">
+            <div className="max-w-2xl">
+              <FadeIn>
+                <h4 className="text-3xl md:text-4xl font-medium mb-8 leading-tight">定期的なプロのメンテナンス</h4>
+              </FadeIn>
+              <FadeIn delay={0.2}>
+                <p className="text-xl md:text-2xl font-light mb-6 text-white/90">
+                  ボディコーティングのサービスをいつまでも安心して<br />
+                  綺麗に維持できるように
+                </p>
+                <p className="text-white/70 leading-loose mb-10">
+                  当社の洗車・コーティングのサービスを定期的に受けられるようになります！(要予約)<br /><br />
+                  ボディの最高級の艶と輝きを、長く保ちたい方には必見のサービスです。<br />
+                  熟練の職人が手作業で丁寧に施工することで、車本来の美しさを引き出します。
+                </p>
+                <ul className="space-y-4">
+                  {[
+                    '天然カルナバロウ1号配合のオリジナル素材',
+                    '車の定期メンテナンス・サブスクサービス',
+                    '室内空間バリア（抗菌・抗ウィルス）'
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-center gap-3 text-white/80">
+                      <Shield className="w-5 h-5 text-secondary" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </FadeIn>
+            </div>
           </div>
+        </section>
 
+        <div className="max-w-7xl mx-auto px-6">
           {/* Pricing Section */}
           <div className="mb-20">
             <div className="text-center mb-12">

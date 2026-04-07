@@ -233,7 +233,7 @@ export default function Home() {
               </div>
               <div className="space-y-8 text-left inline-block">
                 <div>
-                  <h4 className="font-medium text-primary text-xl mb-2">1．地域資源の再生と循環</h4>
+                  <h4 className="font-medium text-primary text-xl mb-2">1．耕作放棄地と里山</h4>
                   <p className="text-base md:text-lg text-ink/70">
                     耕作放棄地、森林資源、空き家など、<br className="hidden md:block" />
                     地域に埋もれた資源を再生し、循環させ、価値を生み出す。
@@ -242,7 +242,7 @@ export default function Home() {
                 <div>
                   <h4 className="font-medium text-primary text-xl mb-2">2．技術と人材の融合</h4>
                   <p className="text-base md:text-lg text-ink/70">
-                    ドローン、コーティング技術、法務など、<br className="hidden md:block" />
+                    ドローン、コーティング技術、人材支援など、<br className="hidden md:block" />
                     多様な専門性を持つメンバーが協働し、地域課題を技術で解決する。
                   </p>
                 </div>
@@ -281,13 +281,13 @@ export default function Home() {
             {[
               {
                 title: "耕作放棄地の活用",
-                desc: "有機農法で始める1区間からの米・野菜作り\n使われなくなった田んぼや畑を地権者からの委託により\n農業をやりたい個人や企業に貸し出しします。\n農機具、肥料無料貸出し",
+                desc: "有機農法で始める1区間からの米・野菜作り\n使われなくなった田んぼや畑を\n農業をやりたい個人や企業で活用できます。\n農機具、肥料無料貸出し",
                 img: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop",
                 icon: <Leaf className="w-6 h-6" />
               },
               {
                 title: "ドローン事業",
-                desc: "ライセンス習得後のビジネス・マッチング\n実践に必要な法令座学と実技の指導\n初めての方には、\nライセンス習得の資格講座最短3日",
+                desc: "ライセンス習得後のビジネス・マッチング\n実践に必要な法令座学と実技の指導\n初めての方には、\n個別指導のライセンス習得講座",
                 img: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=2000&auto=format&fit=crop",
                 icon: <Cpu className="w-6 h-6" />
               },
@@ -299,7 +299,7 @@ export default function Home() {
               },
               {
                 title: "STEP UP支援",
-                desc: "これから企業で働く社員への人材育成\n社団法人での起業トライアル・支援",
+                desc: "悩み相談\nヒューマン・サポート\nビジネス・トライアル",
                 img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop",
                 icon: <Users className="w-6 h-6" />
               },
@@ -310,8 +310,8 @@ export default function Home() {
                 icon: <Briefcase className="w-6 h-6" />
               },
               {
-                title: "コーティング剤販売",
-                desc: "車コーティング専門店\n天然カルナバロウ1号配合のオリジナル素材\nコーティング・サービスも行っております。",
+                title: "コーティング事業の\n連携・提携",
+                desc: "自社開発のコーティング素材\n車の定期メンテナンス・サブスクサービス\n空間バリア、消臭、抗菌",
                 img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop",
                 icon: <Car className="w-6 h-6" />,
                 link: "/coating-details",
@@ -678,20 +678,20 @@ export default function Home() {
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-8" action="mailto:info@cordias.jp" method="post" encType="text/plain">
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-2">
                   <label className="text-xs tracking-widest text-ink/60 uppercase">Name</label>
-                  <input type="text" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
+                  <input type="text" name="Name" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs tracking-widest text-ink/60 uppercase">Email</label>
-                  <input type="email" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
+                  <input type="email" name="Email" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-xs tracking-widest text-ink/60 uppercase">Subject</label>
-                <select className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors text-ink/80">
+                <select name="Subject" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors text-ink/80">
                   <option>事業に関するお問い合わせ</option>
                   <option>入会に関するお問い合わせ</option>
                   <option>その他のお問い合わせ</option>
@@ -699,7 +699,7 @@ export default function Home() {
               </div>
               <div className="space-y-2">
                 <label className="text-xs tracking-widest text-ink/60 uppercase">Message</label>
-                <textarea rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="お問い合わせ内容をご記入ください"></textarea>
+                <textarea name="Message" rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="お問い合わせ内容をご記入ください"></textarea>
               </div>
               <div className="pt-4 text-center">
                 <button type="submit" className="bg-primary text-white px-12 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors inline-flex items-center gap-2">
@@ -737,7 +737,7 @@ export default function Home() {
             <div className="flex gap-6 text-sm tracking-widest">
               <Link to="/company-profile" className="hover:text-white transition-colors"></Link>
               <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+              <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             </div>
           </div>
           <div className="md:text-right text-sm">

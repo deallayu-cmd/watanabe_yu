@@ -10,6 +10,7 @@ import MembershipApplication from './pages/MembershipApplication';
 import CompanyProfile from './pages/CompanyProfile';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import CoatingDetails from './pages/CoatingDetails';
+import Terms from './pages/Terms';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/company-profile" element={<CompanyProfile />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/coating-details" element={<CoatingDetails />} />
+        <Route path="/terms" element={<Terms />} />
       </Routes>
     </Router>
   );
