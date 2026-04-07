@@ -15,7 +15,7 @@ const FadeIn: React.FC<{ children: React.ReactNode, delay?: number, className?: 
   </motion.div>
 );
 
-const ParallaxImage = ({ src, alt, className = "" }: { src: string, alt: string, className?: string }) => {
+const ParallaxImage = ({ src, alt, className = "", overlayClass = "bg-primary/10 group-hover:bg-transparent" }: { src: string, alt: string, className?: string, overlayClass?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -34,7 +34,7 @@ const ParallaxImage = ({ src, alt, className = "" }: { src: string, alt: string,
           referrerPolicy="no-referrer"
         />
       </motion.div>
-      <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500"></div>
+      <div className={`absolute inset-0 transition-colors duration-500 ${overlayClass}`}></div>
     </div>
   );
 };
@@ -225,8 +225,10 @@ export default function Home() {
                   人とひとの繋がり
                 </p>
                 <p>
-                  私たちは、地域に眠る資源を再び動かし、<br className="hidden md:block" />
-                  「地域が持続的に豊かになる仕組み」 をつくる協働型プラットフォームです。
+                  会員様が主役になり、<br className="hidden md:block" />
+                  畑を始める、新しいビジネスに挑戦する<br className="hidden md:block" />
+                  わたしたちは、事業の土台と地域連携を構築し<br className="hidden md:block" />
+                  持続的な豊かさの仕組みを作っていきます。
                 </p>
               </div>
               <div className="space-y-8 text-left inline-block">
@@ -270,8 +272,8 @@ export default function Home() {
           <FadeIn>
             <div className="text-center mb-20">
               <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Core Services</h2>
-              <h3 className="text-3xl md:text-4xl font-medium text-primary">主要5事業</h3>
-              <p className="mt-4 text-ink/60 tracking-wider">会員様限定のプレミアムサービス</p>
+              <h3 className="text-3xl md:text-4xl font-medium text-primary">事業案内</h3>
+              <p className="mt-4 text-ink/60 tracking-wider">会員事業とコーティング・サービス</p>
             </div>
           </FadeIn>
 
@@ -279,7 +281,7 @@ export default function Home() {
             {[
               {
                 title: "耕作放棄地の活用",
-                desc: "田んぼ、畑を事業者から委託した\n1区画からのオーナー畑制度\n有機農法利用。農具、肥料フリー貸出し",
+                desc: "有機農法で始める1区間からの米・野菜作り\n使われなくなった田んぼや畑を地権者からの委託により\n農業をやりたい個人や企業に貸し出しします。\n農機具、肥料無料貸出し",
                 img: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop",
                 icon: <Leaf className="w-6 h-6" />
               },
@@ -291,7 +293,7 @@ export default function Home() {
               },
               {
                 title: "森林浴 / 里山事業",
-                desc: "森林ウオーキングの先で\n森の中で木々を見上げる森ぼっこ\n自然との調和、ストレスから開放\nそんなひとときの休憩地",
+                desc: "森林ウオーキングの先で\n森の中で木々を見上げ、森の中で寝る\n自然との調和、ストレスから開放\nそんなひとときの休憩地",
                 img: "https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2000&auto=format&fit=crop",
                 icon: <Leaf className="w-6 h-6" />
               },
@@ -306,20 +308,39 @@ export default function Home() {
                 desc: "現場の組織マネジメント\nビジネス・コンサル、法務を\nそれぞれ年1回の訪問サポートいたします。",
                 img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop",
                 icon: <Briefcase className="w-6 h-6" />
+              },
+              {
+                title: "コーティング剤販売",
+                desc: "車コーティング専門店\n天然カルナバロウ1号配合のオリジナル素材\nコーティング・サービスも行っております。",
+                img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop",
+                icon: <Car className="w-6 h-6" />,
+                link: "/coating-details",
+                overlayClass: "bg-black/50 group-hover:bg-black/30"
               }
             ].map((service, idx) => (
-              <FadeIn key={idx} delay={idx * 0.1} className={idx === 4 ? "md:col-span-2 lg:col-span-1" : ""}>
+              <FadeIn key={idx} delay={idx * 0.1}>
                 <div className="group cursor-pointer h-full flex flex-col">
                   <ParallaxImage 
                     src={service.img} 
                     alt={service.title} 
                     className="aspect-[4/3] mb-6 rounded-sm" 
+                    overlayClass={(service as any).overlayClass}
                   />
-                  <div className="flex items-start gap-4 flex-1">
-                    <div className="text-secondary mt-1">{service.icon}</div>
-                    <div>
-                      <h4 className="text-xl font-medium text-primary mb-3">{service.title}</h4>
-                      <p className="text-ink/70 leading-relaxed text-sm whitespace-pre-line">{service.desc}</p>
+                  <div className="flex items-start gap-4 flex-1 flex-col sm:flex-row">
+                    <div className="text-secondary mt-1 hidden sm:block">{service.icon}</div>
+                    <div className="flex flex-col flex-1 h-full">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="text-secondary sm:hidden">{service.icon}</div>
+                        <h4 className="text-xl font-medium text-primary">{service.title}</h4>
+                      </div>
+                      <p className="text-ink/70 leading-relaxed text-sm whitespace-pre-line mb-6">{service.desc}</p>
+                      {service.link && (
+                        <div className="mt-auto pt-2">
+                          <a href={service.link} className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-primary transition-colors">
+                            詳細を見る <ArrowRight className="w-4 h-4" />
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -374,10 +395,10 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <button className="group flex items-center gap-4 text-sm tracking-widest uppercase border-b border-secondary pb-2 hover:text-secondary transition-colors">
+              <Link to="/coating-details" className="inline-flex items-center gap-4 text-sm tracking-widest uppercase border-b border-secondary pb-2 hover:text-secondary transition-colors group">
                 詳細を見る
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-2" />
-              </button>
+              </Link>
             </FadeIn>
           </div>
         </div>
@@ -397,19 +418,19 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                title: "曙会静岡支部",
+                title: "三者連携",
+                desc: "行政・地元・専門家・実働部隊が揃った「実行可能な体制」である\n地主・地域住民、\n行政・自治体、\n学校・教育機関",
+                icon: <Globe className="w-8 h-8" />
+              },
+              {
+                title: "一般社団法人曙会\n静岡支部",
                 desc: "全国規模で活動する\n地域・社会貢献活動を行っている団体です。\n当法人は曙会の静岡支部として活動しています\n詳しくはお問い合わせください。",
                 icon: <Users className="w-8 h-8" />
               },
               {
-                title: "原地区評議会との連携",
+                title: "評議会との連携",
                 desc: "評議会名「新嘗祭」のメンバーとして\n地域の米づくりや空き家を活用した活動を\n共に進めていきます。",
                 icon: <Landmark className="w-8 h-8" />
-              },
-              {
-                title: "三者連携",
-                desc: "行政・地元・専門家・実働部隊が揃った「実行可能な体制」である\n地主・地域住民、\n行政・自治体、\n学校・教育機関",
-                icon: <Globe className="w-8 h-8" />
               }
             ].map((strength, idx) => (
               <FadeIn key={idx} delay={idx * 0.1} className="h-full">
@@ -417,12 +438,23 @@ export default function Home() {
                   <div className="text-secondary mb-6 bg-secondary/10 w-16 h-16 flex items-center justify-center rounded-full group-hover:scale-110 transition-transform">
                     {strength.icon}
                   </div>
-                  <h4 className="text-xl font-medium text-primary mb-4">{strength.title}</h4>
+                  <h4 className="text-xl font-medium text-primary mb-4 whitespace-pre-line">{strength.title}</h4>
                   <p className="text-ink/70 leading-relaxed text-sm whitespace-pre-line">{strength.desc}</p>
                 </div>
               </FadeIn>
             ))}
           </div>
+
+          <FadeIn delay={0.4}>
+            <div className="mt-16 text-center">
+              <a 
+                href="#contact" 
+                className="inline-block bg-primary text-white px-12 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors"
+              >
+                お問い合わせ
+              </a>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -443,7 +475,7 @@ export default function Home() {
             <div className="grid md:grid-cols-2 gap-6 text-left">
               {[
                 { title: "事務所、設備利用", desc: "事務所、設備の利用が可能です。" },
-                { title: "IDカード発行・タオル or 帽子", desc: "" },
+                { title: "IDカード発行・オリジナルグッズ", desc: "" },
               ].map((benefit, idx) => (
                 <FadeIn key={idx} delay={idx * 0.1}>
                   <div className="bg-white p-6 rounded-sm shadow-sm border border-ink/5 h-full">
