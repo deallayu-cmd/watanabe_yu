@@ -39,29 +39,6 @@ const ParallaxImage = ({ src, alt, className = "", overlayClass = "bg-primary/10
   );
 };
 
-const SpecialParallaxBackground = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
-
-  return (
-    <div ref={ref} className="absolute right-0 top-0 w-full md:w-1/2 h-full opacity-20 pointer-events-none overflow-hidden">
-      <motion.div style={{ y }} className="absolute inset-0 w-full h-full scale-[1.3]">
-        <img 
-          src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop" 
-          alt="Coating" 
-          className="w-full h-full object-cover"
-          style={{ WebkitMaskImage: 'linear-gradient(to right, transparent, black)' }}
-          referrerPolicy="no-referrer"
-        />
-      </motion.div>
-    </div>
-  );
-};
-
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -228,15 +205,16 @@ export default function Home() {
                   会員様が主役になり、<br className="hidden md:block" />
                   畑を始める、新しいビジネスに挑戦する<br className="hidden md:block" />
                   わたしたちは、事業の土台と地域連携を構築し<br className="hidden md:block" />
-                  持続的な豊かさの仕組みを作っていきます。
+                  人と地域が持続的に豊かになる仕組みをつくっていきます。
                 </p>
               </div>
               <div className="space-y-8 text-left inline-block">
                 <div>
                   <h4 className="font-medium text-primary text-xl mb-2">1．耕作放棄地と里山</h4>
                   <p className="text-base md:text-lg text-ink/70">
-                    耕作放棄地、森林資源、空き家など、<br className="hidden md:block" />
-                    地域に埋もれた資源を再生し、循環させ、価値を生み出す。
+                    耕作放棄地、空き家の再生<br className="hidden md:block" />
+                    森林浴に連なる里山づくりにより<br className="hidden md:block" />
+                    地域社会に新たな価値を生みす。
                   </p>
                 </div>
                 <div>
@@ -313,9 +291,7 @@ export default function Home() {
                 title: "コーティング事業の\n連携・提携",
                 desc: "自社開発のコーティング素材\n車の定期メンテナンス・サブスクサービス\n空間バリア、消臭、抗菌",
                 img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop",
-                icon: <Car className="w-6 h-6" />,
-                link: "/coating-details",
-                overlayClass: "bg-black/50 group-hover:bg-black/30"
+                icon: <Car className="w-6 h-6" />
               }
             ].map((service, idx) => (
               <FadeIn key={idx} delay={idx * 0.1}>
@@ -360,47 +336,6 @@ export default function Home() {
               </a>
             </div>
           </FadeIn>
-        </div>
-      </section>
-
-      {/* Special Business */}
-      <section id="special" className="py-32 px-6 bg-primary text-white relative overflow-hidden">
-        <SpecialParallaxBackground />
-        
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="max-w-2xl">
-            <FadeIn>
-              <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Special Business</h2>
-              <h3 className="text-3xl md:text-5xl font-medium mb-8 leading-tight">コーティング事業</h3>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <p className="text-xl md:text-2xl font-light mb-6 text-white/90">
-                ボディコーティングのサービスをいつまでも安心して<br />
-                綺麗に維持できるように
-              </p>
-              <p className="text-white/70 leading-loose mb-10">
-                カーコーティング専門店の天然オリジナル素材を使用し、<br />
-                すべての工程を手作業で丁寧に仕上げています。<br />
-                愛車の美しさを守り抜く、こだわりのサービスを提供します。
-              </p>
-              <ul className="space-y-4 mb-12">
-                {[
-                  '天然カルナバロウ1号配合のオリジナル素材',
-                  '車の定期メンテナンス・サブスクサービス',
-                  '室内空間バリア（抗菌・抗ウィルス）'
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-white/80">
-                    <Shield className="w-5 h-5 text-secondary" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link to="/coating-details" className="inline-flex items-center gap-4 text-sm tracking-widest uppercase border-b border-secondary pb-2 hover:text-secondary transition-colors group">
-                詳細を見る
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-2" />
-              </Link>
-            </FadeIn>
-          </div>
         </div>
       </section>
 
