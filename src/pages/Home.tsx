@@ -202,10 +202,8 @@ export default function Home() {
                   人とひとの繋がり
                 </p>
                 <p>
-                  会員様が主役になり、<br className="hidden md:block" />
-                  畑を始める、新しいビジネスに挑戦する<br className="hidden md:block" />
-                  わたしたちは、事業の土台と地域連携を構築し<br className="hidden md:block" />
-                  人と地域が持続的に豊かになる仕組みをつくっていきます。
+                  会員様が主役になり、新しいビジネスに挑戦する<br className="hidden md:block" />
+                  わたしたちはそんな方々を応援しています。
                 </p>
               </div>
               <div className="space-y-8 text-left inline-block">
