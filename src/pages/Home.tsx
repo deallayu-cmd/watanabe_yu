@@ -42,6 +42,8 @@ const ParallaxImage = ({ src, alt, className = "", overlayClass = "bg-primary/10
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [formMessage, setFormMessage] = useState('');
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 1000], [0, 400]);
   const heroOpacity = useTransform(scrollY, [0, 800], [1, 0]);
@@ -54,6 +56,36 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setFormStatus('submitting');
+    setFormMessage('');
+
+    const formData = new FormData(e.currentTarget);
+    const formElement = e.currentTarget;
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setFormStatus('success');
+        setFormMessage('お問い合わせを送信しました。\nありがとうございます。担当者より折り返しご連絡いたします。');
+        formElement.reset();
+      } else {
+        setFormStatus('error');
+        setFormMessage('送信に失敗しました。お手数ですが、もう一度お試しください。');
+      }
+    } catch {
+      setFormStatus('error');
+      setFormMessage('通信エラーが発生しました。ネットワーク接続をご確認のうえ、再度お試しください。');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-base text-ink font-sans selection:bg-secondary selection:text-white">
       {/* Navbar */}
@@ -61,8 +93,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
           <a href="#top" className={`group flex items-center gap-3 transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>
             <img 
-              src="/phoenix-logo.png" 
-              alt="鳳凰ロゴ" 
+              src="/logo.png" 
+              alt="コーディアス・コーポレーティブログ" 
               className="w-10 h-10 object-contain"
               onError={(e) => {
                 // フォールバック: 画像が見つからない場合は非表示
@@ -71,7 +103,7 @@ export default function Home() {
             />
             <div className="flex flex-col">
               <span className={`text-[10px] md:text-xs font-medium tracking-widest leading-tight transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>一般社団法人</span>
-              <span className={`font-bold tracking-widest text-sm md:text-base leading-tight transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>コーディアス・コーポレーティブ</span>
+              <span className="font-bold tracking-widest text-sm md:text-base leading-tight transition-colors duration-500" style={{ color: isScrolled ? '#1A3622' : '#FFFFFF' }}>コーディアス・コーポレーティブ</span>
             </div>
           </a>
           
@@ -288,7 +320,7 @@ export default function Home() {
               {
                 title: "コーティング事業の\n連携・提携",
                 desc: "自社開発のコーティング素材\n車の定期メンテナンス・サブスクサービス\n空間バリア、消臭、抗菌",
-                img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop",
+                img: "/coting.png",
                 icon: <Car className="w-6 h-6" />
               }
             ].map((service, idx) => (
@@ -308,9 +340,9 @@ export default function Home() {
                         <h4 className="text-xl font-medium text-primary">{service.title}</h4>
                       </div>
                       <p className="text-ink/70 leading-relaxed text-sm whitespace-pre-line mb-6">{service.desc}</p>
-                      {service.link && (
+                      {(service as any).link && (
                         <div className="mt-auto pt-2">
-                          <a href={service.link} className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-primary transition-colors">
+                          <a href={(service as any).link} className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-primary transition-colors">
                             詳細を見る <ArrowRight className="w-4 h-4" />
                           </a>
                         </div>
@@ -611,37 +643,86 @@ export default function Home() {
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <form className="space-y-8" action="https://api.web3forms.com/submit" method="POST">
-              <input type="hidden" name="access_key" value="471622a4-08fa-4a78-8f8d-a7f74564ff9b" />
-              <div className="grid md:grid-cols-2 gap-8">
-                <div className="space-y-2">
-                  <label className="text-xs tracking-widest text-ink/60 uppercase">Name</label>
-                  <input type="text" name="name" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
+            {formStatus === 'success' ? (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center py-16"
+              >
+                <div className="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-8">
+                  <Mail className="w-10 h-10 text-secondary" />
                 </div>
-                <div className="space-y-2">
-                  <label className="text-xs tracking-widest text-ink/60 uppercase">Email</label>
-                  <input type="email" name="email" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs tracking-widest text-ink/60 uppercase">Subject</label>
-                <select name="subject" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors text-ink/80">
-                  <option>事業に関するお問い合わせ</option>
-                  <option>入会に関するお問い合わせ</option>
-                  <option>その他のお問い合わせ</option>
-                </select>
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs tracking-widest text-ink/60 uppercase">Message</label>
-                <textarea name="message" required rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="お問い合わせ内容をご記入ください"></textarea>
-              </div>
-              <div className="pt-4 text-center">
-                <button type="submit" className="bg-primary text-white px-12 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors inline-flex items-center gap-2">
-                  送信する
+                <p className="text-xl font-medium text-primary mb-4 whitespace-pre-line">{formMessage}</p>
+                <button
+                  onClick={() => { setFormStatus('idle'); setFormMessage(''); }}
+                  className="mt-8 text-sm text-secondary hover:text-primary transition-colors tracking-widest inline-flex items-center gap-2"
+                >
+                  新しいお問い合わせ
                   <ArrowRight className="w-4 h-4" />
                 </button>
-              </div>
-            </form>
+              </motion.div>
+            ) : (
+              <form className="space-y-8" onSubmit={handleSubmit}>
+                <input type="hidden" name="access_key" value="471622a4-08fa-4a78-8f8d-a7f74564ff9b" />
+                {/* Web3Forms スパム対策用ハニーポット */}
+                <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="space-y-2">
+                    <label className="text-xs tracking-widest text-ink/60 uppercase">Name</label>
+                    <input type="text" name="name" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs tracking-widest text-ink/60 uppercase">Email</label>
+                    <input type="email" name="email" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs tracking-widest text-ink/60 uppercase">Subject</label>
+                  <select name="subject" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors text-ink/80">
+                    <option>事業に関するお問い合わせ</option>
+                    <option>入会に関するお問い合わせ</option>
+                    <option>その他のお問い合わせ</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs tracking-widest text-ink/60 uppercase">Message</label>
+                  <textarea name="message" required rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="お問い合わせ内容をご記入ください"></textarea>
+                </div>
+
+                {formStatus === 'error' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-sm text-sm text-center"
+                  >
+                    {formMessage}
+                  </motion.div>
+                )}
+
+                <div className="pt-4 text-center">
+                  <button
+                    type="submit"
+                    disabled={formStatus === 'submitting'}
+                    className="bg-primary text-white px-12 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors inline-flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {formStatus === 'submitting' ? (
+                      <>
+                        <svg className="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        送信中...
+                      </>
+                    ) : (
+                      <>
+                        送信する
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
           </FadeIn>
         </div>
       </section>
@@ -652,8 +733,8 @@ export default function Home() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <img 
-                src="/phoenix-logo.png" 
-                alt="鳳凰ロゴ" 
+                src="/logo.png" 
+                alt="コーディアス・コーポレーティブログ" 
                 className="w-12 h-12 object-contain brightness-0 invert"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none';

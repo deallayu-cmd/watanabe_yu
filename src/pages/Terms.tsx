@@ -27,8 +27,8 @@ export default function Terms() {
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
             <img 
-              src="/phoenix-logo.png" 
-              alt="鳳凰ロゴ" 
+              src="/logo.png" 
+              alt="コーディアス・コーポレーティブログ" 
               className="w-8 h-8 object-contain"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
