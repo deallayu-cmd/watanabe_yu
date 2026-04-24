@@ -92,15 +92,7 @@ export default function Home() {
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
           <a href="#top" className={`group flex items-center gap-3 transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>
-            <img 
-              src="/logo.png" 
-              alt="コーディアス・コーポレーティブログ" 
-              className="w-10 h-10 object-contain"
-              onError={(e) => {
-                // フォールバック: 画像が見つからない場合は非表示
-                (e.target as HTMLImageElement).style.display = 'none';
-              }}
-            />
+
             <div className="flex flex-col">
               <span className={`text-[10px] md:text-xs font-medium tracking-widest leading-tight transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>一般社団法人</span>
               <span className="font-bold tracking-widest text-sm md:text-base leading-tight transition-colors duration-500" style={{ color: isScrolled ? '#1A3622' : '#FFFFFF' }}>コーディアス・コーポレーティブ</span>
@@ -732,14 +724,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-end">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <img 
-                src="/logo.png" 
-                alt="コーディアス・コーポレーティブログ" 
-                className="w-12 h-12 object-contain brightness-0 invert"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
+
               <div className="flex flex-col">
                 <span className="text-xs font-medium tracking-widest leading-tight text-white/80">一般社団法人</span>
                 <span className="text-xl font-bold tracking-widest text-white leading-tight">コーディアス・コーポレーティブ</span>

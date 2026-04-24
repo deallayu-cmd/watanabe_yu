@@ -26,14 +26,7 @@ export default function Terms() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-base/90 backdrop-blur-md border-b border-ink/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
-            <img 
-              src="/logo.png" 
-              alt="コーディアス・コーポレーティブログ" 
-              className="w-8 h-8 object-contain"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = 'none';
-              }}
-            />
+
             <span className="text-xl font-medium tracking-widest text-primary">
               CORDIAS
             </span>
