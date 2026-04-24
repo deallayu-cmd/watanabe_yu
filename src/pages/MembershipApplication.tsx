@@ -37,7 +37,9 @@ export default function MembershipApplication() {
 
         <FadeIn delay={0.2}>
           <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm border border-ink/5">
-            <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-8" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="471622a4-08fa-4a78-8f8d-a7f74564ff9b" />
+              <input type="hidden" name="subject" value="入会申し込み" />
               <div className="space-y-4">
                 <h4 className="text-lg font-medium text-primary border-b border-ink/10 pb-2">希望プラン</h4>
                 <div className="grid grid-cols-2 gap-4">
@@ -53,22 +55,22 @@ export default function MembershipApplication() {
               <div className="grid md:grid-cols-2 gap-8 pt-4">
                 <div className="space-y-2">
                   <label className="text-xs tracking-widest text-ink/60 uppercase">Name <span className="text-secondary">*</span></label>
-                  <input type="text" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
+                  <input type="text" name="name" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs tracking-widest text-ink/60 uppercase">Email <span className="text-secondary">*</span></label>
-                  <input type="email" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
+                  <input type="email" name="email" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <label className="text-xs tracking-widest text-ink/60 uppercase">Phone</label>
-                <input type="tel" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="電話番号" />
+                <input type="tel" name="phone" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="電話番号" />
               </div>
 
               <div className="space-y-2">
                 <label className="text-xs tracking-widest text-ink/60 uppercase">Message</label>
-                <textarea rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="その他、ご質問やご要望がございましたらご記入ください"></textarea>
+                <textarea name="message" rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="その他、ご質問やご要望がございましたらご記入ください"></textarea>
               </div>
 
               <div className="pt-8 text-center">

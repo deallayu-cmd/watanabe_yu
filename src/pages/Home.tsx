@@ -59,7 +59,7 @@ export default function Home() {
       {/* Navbar */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-          <a href="#top" className={`flex items-center gap-3 transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>
+          <a href="#top" className={`group flex items-center gap-3 transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>
             <img 
               src="/phoenix-logo.png" 
               alt="鳳凰ロゴ" 
@@ -70,39 +70,39 @@ export default function Home() {
               }}
             />
             <div className="flex flex-col">
-              <span className="text-[10px] md:text-xs font-medium tracking-widest leading-tight">一般社団法人</span>
-              <span className="font-bold tracking-widest text-sm md:text-base leading-tight">コーディアス・コーポレーティブ</span>
+              <span className={`text-[10px] md:text-xs font-medium tracking-widest leading-tight transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>一般社団法人</span>
+              <span className={`font-bold tracking-widest text-sm md:text-base leading-tight transition-colors duration-500 ${isScrolled ? 'text-primary' : 'text-white'}`}>コーディアス・コーポレーティブ</span>
             </div>
           </a>
           
           {/* Desktop Nav */}
           <nav className="hidden lg:flex gap-4 xl:gap-8 items-center">
-            <a href="#top" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+            <a href="#top" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-primary' : 'text-white/90'}`}>
               TOP
             </a>
-            <a href="#services" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+            <a href="#services" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-primary' : 'text-white/90'}`}>
               事業案内
             </a>
-            <a href="#membership" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+            <a href="#membership" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-primary' : 'text-white/90'}`}>
               会員制度
             </a>
-            <a href="#company" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+            <a href="#company" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-primary' : 'text-white/90'}`}>
               法人案内
             </a>
-            <a href="#contact" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-ink' : 'text-white/90'}`}>
+            <a href="#contact" className={`text-sm font-medium tracking-widest hover:text-secondary transition-colors ${isScrolled ? 'text-primary' : 'text-white/90'}`}>
               お問い合わせ/お申込み
             </a>
           </nav>
 
           {/* Mobile Menu Toggle */}
           <button 
-            className="lg:hidden z-50"
+            className="lg:hidden z-50 transition-colors duration-500"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (
-              <X className={isScrolled || isMobileMenuOpen ? 'text-ink' : 'text-white'} />
+              <X className={isScrolled || isMobileMenuOpen ? 'text-primary' : 'text-white'} />
             ) : (
-              <Menu className={isScrolled ? 'text-ink' : 'text-white'} />
+              <Menu className={isScrolled ? 'text-primary' : 'text-white'} />
             )}
           </button>
         </div>
@@ -611,20 +611,21 @@ export default function Home() {
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <form className="space-y-8" action="mailto:info@cordias.jp" method="post" encType="text/plain">
+            <form className="space-y-8" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="471622a4-08fa-4a78-8f8d-a7f74564ff9b" />
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-2">
                   <label className="text-xs tracking-widest text-ink/60 uppercase">Name</label>
-                  <input type="text" name="Name" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
+                  <input type="text" name="name" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="お名前 / 貴社名" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs tracking-widest text-ink/60 uppercase">Email</label>
-                  <input type="email" name="Email" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
+                  <input type="email" name="email" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors" placeholder="メールアドレス" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-xs tracking-widest text-ink/60 uppercase">Subject</label>
-                <select name="Subject" className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors text-ink/80">
+                <select name="subject" required className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors text-ink/80">
                   <option>事業に関するお問い合わせ</option>
                   <option>入会に関するお問い合わせ</option>
                   <option>その他のお問い合わせ</option>
@@ -632,7 +633,7 @@ export default function Home() {
               </div>
               <div className="space-y-2">
                 <label className="text-xs tracking-widest text-ink/60 uppercase">Message</label>
-                <textarea name="Message" rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="お問い合わせ内容をご記入ください"></textarea>
+                <textarea name="message" required rows={4} className="w-full border-b border-ink/20 py-2 bg-transparent focus:outline-none focus:border-primary transition-colors resize-none" placeholder="お問い合わせ内容をご記入ください"></textarea>
               </div>
               <div className="pt-4 text-center">
                 <button type="submit" className="bg-primary text-white px-12 py-4 tracking-widest text-sm hover:bg-primary/90 transition-colors inline-flex items-center gap-2">
