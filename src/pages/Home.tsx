@@ -730,10 +730,7 @@ export default function Home() {
                 <span className="text-xl font-bold tracking-widest text-white leading-tight">コーディアス・コーポレーティブ</span>
               </div>
             </div>
-            <p className="text-sm leading-loose mb-6">
-              一般社団法人コーディアス・コーポレーティブ<br />
-              
-            </p>
+
             <div className="flex gap-6 text-sm tracking-widest">
               <Link to="/company-profile" className="hover:text-white transition-colors"></Link>
               <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
