@@ -386,7 +386,7 @@ export default function Home() {
               },
               {
                 title: "評議会との連携",
-                desc: "評議会名「新嘗祭」のメンバーとして\n地域の米づくりや空き家を活用した活動を\n共に進めていきます。",
+                desc: "当社団法人が立ち上げる評議会で\n地域の米づくりや空き家を活用した活動を\n共に進めていきます。",
                 icon: <Landmark className="w-8 h-8" />
               }
             ].map((strength, idx) => (
