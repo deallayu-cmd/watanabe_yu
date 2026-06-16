@@ -11,6 +11,8 @@ import CompanyProfile from './pages/CompanyProfile';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Terms from './pages/Terms';
 
+import Admin from './pages/admin/Admin';
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -29,6 +31,7 @@ export default function App() {
         <Route path="/company-profile" element={<CompanyProfile />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/admin/*" element={<Admin />} />
       </Routes>
     </Router>
   );

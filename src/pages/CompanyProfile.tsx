@@ -86,7 +86,7 @@ export default function CompanyProfile() {
                   <ul className="list-disc list-inside space-y-2">
                     <li>耕作放棄地の活用・再生事業</li>
                     <li>ドローン事業（ライセンス取得支援、ビジネス・マッチング）</li>
-                    <li>森林浴・里山保全事業</li>
+                    <li>里山保全事業</li>
                     <li>人材育成・起業支援（STEP UP支援）</li>
                     <li>経営コンサルティング・法務サポート</li>
                     <li>コーティング事業</li>
