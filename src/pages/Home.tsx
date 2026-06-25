@@ -53,17 +53,12 @@ export default function Home() {
 
   const [pageData, setPageData] = useState<any>(null);
 
-  useEffect(() => {
-    fetch('http://localhost:3002/api/pages/home')
-      .then(res => res.json())
-      .then(data => setPageData(data))
-      .catch(console.error);
-  }, []);
+
 
   const getSection = (type: string) => pageData?.sections?.find((s: any) => s.type === type);
   
   const heroData = getSection('hero')?.content || {
-    title: "新しい価値を創造する\n共創の拠点",
+    title: "人とひとを繋ぐ拠点",
     subtitle: "一般社団法人コーディアス・コーポレーティブ",
     bgImage: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=2041&auto=format&fit=crop"
   };
@@ -75,9 +70,9 @@ export default function Home() {
     description: "会員様が主役になり、新しいビジネスに挑戦する\nわたしたちはそんな方々を応援しています。"
   };
   const aboutItems = getSection('about')?.items || [
-    { title: "1．耕作放棄地と里山", description: "耕作放棄地や空き家の再生、\n豊かな里山づくりにより\n地域社会に新たな価値を生み出します。" },
+    { title: "1．耕作放棄地と里山", description: "耕作放棄地、空き家の再生\n森林浴に連なる里山づくりにより\n地域社会に新たな価値を生み出す。" },
     { title: "2．技術と人材の融合", description: "ドローン、コーティング技術、人材支援など、\n多様な専門性を持つメンバーが協働し、地域課題を技術で解決する。" },
-    { title: "3．地域とともに育つ経済モデルの創出", description: "地域の人々が参加し、学び、働き、\n地域全体が豊かになる仕組み をつくる。" }
+    { title: "3．地域とともに育つ経済モデルの創出", description: "地域の人々が参加し、学び、働き、\n地域全体が豊かになる仕組みをつくる。" }
   ];
 
   const servicesData = getSection('services')?.content || {
@@ -85,19 +80,78 @@ export default function Home() {
     title: "事業案内",
     subtitle: "会員事業とコーティング・サービス",
     linkUrl: "https://docs.google.com/forms/d/e/1FAIpQLScI_lJlyRhmI0pZbG3t_X-Et3u3D_2dDr6ONtUKeMDmqw-iVQ/viewform?usp=sharing&ouid=114321986410928329798",
-    linkText: "入会申し込み"
+    linkText: "入会申し込み",
+    items: [
+      {
+        title: "里山事業",
+        desc: "放置森林を活用し、新たな交流や体験の場をつくります。\n・耕作放棄地の活用\n・遊歩道づくり\n・空き家の活用",
+        img: "https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2000&auto=format&fit=crop",
+        iconName: "Leaf"
+      },
+      {
+        title: "ドローン事業",
+        desc: "ドローンの資格取得から、資格後の仕事づくりまでを支援します。\n・個別指導によるライセンス取得講座\n・ライセンス取得後のビジネスマッチング\n・ドローンイベントの開催",
+        img: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=2000&auto=format&fit=crop",
+        iconName: "Cpu"
+      },
+      {
+        title: "STEP UP支援事業",
+        desc: "一人ひとりの悩みや挑戦に寄り添い、次の一歩を支援します。\n・悩み相談\n・ヒューマンサポート\n・ビジネス・トライアル",
+        img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop",
+        iconName: "Users"
+      },
+      {
+        title: "コーティング事業",
+        desc: "自社開発のコーティング素材を活用し、車や空間を快適に保つサービスを提供します。\n・カーコーティング・車両メンテナンス\n・空間バリア・コーティング\n・自社開発のコーティング素材",
+        img: "/coting.png",
+        iconName: "Car"
+      }
+    ]
   };
 
   const strengthsData = getSection('strengths')?.content || {
     heading: "Our Strengths",
     title: "当団体の強み",
-    subtitle: "地域と全国を結ぶ、確かなネットワークと実績"
+    subtitle: "地域と全国を結ぶ、確かなネットワークと実績",
+    items: [
+      {
+        title: "三者連携",
+        desc: "行政・地元・専門家・実働部隊が揃った「実行可能な体制」である\n地主・地域住民、\n行政・自治体、\n学校・教育機関",
+        iconName: "Globe"
+      },
+      {
+        title: "一般社団法人曙会\n静岡支部",
+        desc: "全国規模で活動する\n地域・社会貢献活動を行っている団体です。\n当法人は曙会の静岡支部として活動しています\n詳しくはお問い合わせください。",
+        iconName: "Users"
+      },
+      {
+        title: "評議会との連携",
+        desc: "当社団法人が立ち上げる評議会で\n地域の米づくりや空き家を活用した活動を\n共に進めていきます。",
+        iconName: "Landmark"
+      }
+    ]
   };
 
   const membershipData = getSection('membership')?.content || {
     heading: "Membership",
     title: "会員制度のご案内",
-    description: "コーディアス・コーポレーティブでは、私たちの理念に賛同し、\n共に持続可能な未来を創るパートナー（会員）を募集しています。"
+    description: "コーディアス・コーポレーティブでは、私たちの理念に賛同し、\n共に持続可能な未来を創るパートナー（会員）を募集しています。",
+    benefits: [
+      { title: "事務所、設備利用", desc: "事務所、設備の利用が可能です。" },
+      { title: "IDカード発行・オリジナルグッズ", desc: "" }
+    ],
+    plans: [
+      { 
+        title: "STEP UP支援", 
+        enrollment: "¥60,000", 
+        monthly: "¥15,000",
+        features: [
+          "ヒヤリング（個別対応）",
+          "2回/月 1回1.5時間",
+          "相談（10:00〜15:00）"
+        ]
+      }
+    ]
   };
 
   const companyData = getSection('company')?.content || {
