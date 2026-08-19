@@ -67,7 +67,7 @@ export default function Home() {
     heading: "About Us",
     title: "理念とビジョン",
     subtitle: "心からの・・・\n人とひとの繋がり",
-    description: "会員様が主役になり、新しいビジネスに挑戦する\nわたしたちはそんな方々を応援しています。"
+    description: "を理念とする社団法人（志を同じくする人の集まり）です。\n\n地域の和と新しい価値を共に創る共同体\n私たちは、集まった人たちが事業を広げていけるよう、\n土台づくりと、活動を支える柱となるよう努めています。\n里山や、耕作放棄地を復活させ、\n技術と人を繋ぎ、地域と共に育つ、経済モデルの創出に取り組みます。"
   };
   const aboutItems = getSection('about')?.items || [
     { title: "1．里山事業", description: "里山の復活\n広大な自然との調和\n耕作放棄地、空き家の再生など\n地域社会に新たな価値を生み出す。" },
@@ -78,33 +78,27 @@ export default function Home() {
   const servicesData = getSection('services')?.content || {
     heading: "Core Services",
     title: "事業案内",
-    subtitle: "会員事業とコーティング・サービス",
+    subtitle: "里山・技術・地域を未来につなぐ",
     linkUrl: "https://docs.google.com/forms/d/e/1FAIpQLScI_lJlyRhmI0pZbG3t_X-Et3u3D_2dDr6ONtUKeMDmqw-iVQ/viewform?usp=sharing&ouid=114321986410928329798",
     linkText: "入会申し込み",
     items: [
       {
-        title: "里山事業",
-        desc: "放置森林を活用し、新たな交流や体験の場をつくります。\n・耕作放棄地の活用\n・遊歩道づくり\n・空き家の活用",
+        title: "里山\n(里山、耕作放棄地、リトリート)",
+        desc: "・ウッドチップの遊歩道を整備し、はだしで歩ける散策路を人の手で整備。自然への影響を最小限に抑えつつ、新たな滞在価値を創出します。\n・地域祭事の復活祭や地域行事の運営を通じ、多世代が自然に里山に関われるコミュニティを形成します。\n・耕作放棄地、放置された田畑を復活させ管理が困難な農地等を一括受託。仲間と共に持続可能な整備・耕作を実現します。空き家等の管理、活用も連携されます。\n・リトリート、森林の中を歩き五感で感じる体験を通して、心と身体を整えていきます。",
         img: "https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2000&auto=format&fit=crop",
         iconName: "Leaf"
       },
       {
-        title: "ドローン事業",
-        desc: "ドローンの資格取得から、資格後の仕事づくりまでを支援します。\n・個別指導によるライセンス取得講座\n・ライセンス取得後のビジネスマッチング\n・ドローンイベントの開催",
+        title: "技術",
+        desc: "【ドローン活用】\nドローン、ライセンスをお持ちの方、より活躍できる場を作りませんか？\n産業用ドローンから、空撮、建物の点検。最新の法令相談のサポートも行います。\n\n【コーティング技術】\n先端技術を活用したコーティングによって、施設、設備、様々な素材を保護し、耐久性・安全性・衛生の向上を目指します。",
         img: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=2000&auto=format&fit=crop",
         iconName: "Cpu"
       },
       {
-        title: "STEP UP支援事業",
-        desc: "一人ひとりの悩みや挑戦に寄り添い、次の一歩を支援します。\n・悩み相談\n・ヒューマンサポート\n・ビジネス・トライアル",
+        title: "地域活性\n(みんなの公園)",
+        desc: "皆がつながる新しい居場所づくりをしています。\n\n※沼津市子どもの居場所づくり後援制度認定",
         img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop",
         iconName: "Users"
-      },
-      {
-        title: "コーティング事業",
-        desc: "自社開発のコーティング素材を活用し、車や空間を快適に保つサービスを提供します。\n・カーコーティング・車両メンテナンス\n・空間バリア・コーティング\n・自社開発のコーティング素材",
-        img: "/coting.png",
-        iconName: "Car"
       }
     ]
   };
@@ -134,22 +128,28 @@ export default function Home() {
 
   const membershipData = getSection('membership')?.content || {
     heading: "Membership",
-    title: "会員制度のご案内",
-    description: "コーディアス・コーポレーティブでは、私たちの理念に賛同し、\n共に持続可能な未来を創るパートナー（会員）を募集しています。",
-    benefits: [
-      { title: "事務所、設備利用", desc: "事務所、設備の利用が可能です。" },
-      { title: "IDカード発行・オリジナルグッズ", desc: "" }
-    ],
+    title: "会員・協賛・寄付のご案内",
+    description: "農地里山や未来の「担い手」に\nなってみませんか？\n個人・企業問わず、仲間として参加してくれる方を募集しています。\n\n一般社団法人コーディアス・コーポレーティブでは、農地、里山、空き家や未利用地の活用以外にも、子どもの居場所事業なども展開しており、皆様の支援を必要としております。\n会員や協賛以外でも、各種機材や、たとえば食品の寄付なども、子ども食堂など適切な用途で活用させていただきます。",
     plans: [
       { 
-        title: "STEP UP支援", 
-        enrollment: "¥60,000", 
-        monthly: "¥15,000",
-        features: [
-          "ヒヤリング（個別対応）",
-          "2回/月 1回1.5時間",
-          "相談（10:00〜15:00）"
-        ]
+        title: "個人会員", 
+        priceLabel: "月額",
+        price: "3,000円"
+      },
+      { 
+        title: "企業会員", 
+        priceLabel: "月額",
+        price: "（未定）"
+      },
+      { 
+        title: "協賛", 
+        priceLabel: "一口",
+        price: "30,000円"
+      },
+      { 
+        title: "寄付", 
+        priceLabel: "寄付",
+        price: "まずはご相談ください"
       }
     ]
   };
@@ -337,14 +337,27 @@ export default function Home() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <div className="text-lg md:text-xl leading-loose text-ink/80 font-light text-balance space-y-12">
-              <div className="space-y-8">
+              <div className="space-y-12">
                 <p className="text-2xl md:text-3xl font-medium text-primary tracking-[0.15em] leading-relaxed whitespace-pre-line">
                   <span className="text-xl md:text-2xl text-secondary tracking-[0.2em] mb-3 inline-block">{(aboutData.subtitle || '').split('\n')[0]}</span><br />
-                  {(aboutData.subtitle || '').split('\n').slice(1).join('\n')}
+                  <span className="text-3xl md:text-4xl tracking-[0.15em]">{(aboutData.subtitle || '').split('\n').slice(1).join('\n')}</span>
                 </p>
-                <p className="whitespace-pre-line">
-                  {aboutData.description}
-                </p>
+                <div className="whitespace-pre-line">
+                  {aboutData.description.split('\n\n').map((paragraph: string, i: number) => (
+                    <div key={i} className={i === 0 ? "font-medium text-primary text-xl md:text-2xl mb-12 tracking-wider" : "bg-white p-8 md:p-12 rounded-sm shadow-md border-t-4 border-secondary text-left relative"}>
+                      {i !== 0 ? (
+                        <>
+                          <h4 className="text-xl md:text-2xl font-bold text-primary mb-6 tracking-widest">{paragraph.split('\n')[0]}</h4>
+                          <p className="text-lg md:text-xl text-ink/80 leading-loose">
+                            {paragraph.split('\n').slice(1).join('\n')}
+                          </p>
+                        </>
+                      ) : (
+                        <p>{paragraph}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
               <div className="space-y-8 text-left inline-block">
                 {(aboutData.items || aboutItems).map((item: any, idx: number) => (
@@ -488,25 +501,7 @@ export default function Home() {
             </p>
           </FadeIn>
 
-          <div className="mb-20">
-            <h4 className="text-xl font-medium text-primary mb-8 border-b border-ink/10 pb-4 inline-block">入会特典</h4>
-            <div className="grid md:grid-cols-2 gap-6 text-left">
-              {(membershipData.benefits || []).map((benefit: any, idx: number) => (
-                <FadeIn key={idx} delay={idx * 0.1}>
-                  <div className="bg-white p-6 rounded-sm shadow-sm border border-ink/5 h-full">
-                    <h5 className="text-md font-bold text-primary mb-2 flex items-center">
-                      <span className="text-secondary mr-2">✓</span>
-                      {benefit.title}
-                    </h5>
-                    {benefit.desc && <p className="text-ink/70 text-sm leading-relaxed whitespace-pre-line">{benefit.desc}</p>}
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h4 className="text-xl font-medium text-primary mb-8 border-b border-ink/10 pb-4 inline-block">会員価格のご案内</h4>
+          <div className="mb-10">
             <div className={`grid gap-6 text-left ${
               (membershipData.plans || []).length === 1 
                 ? 'grid-cols-1 md:max-w-md mx-auto' 
@@ -514,26 +509,12 @@ export default function Home() {
             }`}>
               {(membershipData.plans || []).map((plan: any, idx: number) => (
                 <FadeIn key={idx} delay={idx * 0.1}>
-                  <div className="bg-white p-6 rounded-sm shadow-sm border border-ink/10 h-full flex flex-col hover:border-secondary/50 transition-colors">
-                    <h5 className="text-lg font-bold text-primary mb-4 text-center pb-4 border-b border-ink/5 whitespace-pre-line">{plan.title}</h5>
-                    <div className="mb-6 space-y-2">
-                      <div className="flex justify-between items-end">
-                        <span className="text-xs text-ink/60">入会金</span>
-                        <span className="text-xl font-medium text-primary">{plan.enrollment}</span>
-                      </div>
-                      <div className="flex justify-between items-end">
-                        <span className="text-xs text-ink/60">月額</span>
-                        <span className="text-xl font-medium text-secondary">{plan.monthly}</span>
-                      </div>
+                  <div className="bg-white p-8 rounded-sm shadow-sm border border-ink/10 h-full flex flex-col hover:border-secondary/50 transition-colors text-center">
+                    <h5 className="text-xl font-bold text-primary mb-6 pb-6 border-b border-ink/5 whitespace-pre-line">{plan.title}</h5>
+                    <div className="mt-auto flex flex-col items-center justify-center space-y-2">
+                      <span className="text-sm font-medium text-ink/60 tracking-widest">{plan.priceLabel}</span>
+                      <span className="text-2xl md:text-3xl font-bold text-secondary tracking-tight">{plan.price}</span>
                     </div>
-                    <ul className="space-y-3 text-sm text-ink/80 flex-grow">
-                      {(plan.features || []).map((feature: string, fIdx: number) => (
-                        <li key={fIdx} className="flex items-start">
-                          <span className="text-secondary mr-2 text-xs mt-1">■</span>
-                          <span className="leading-tight whitespace-pre-line">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </FadeIn>
               ))}

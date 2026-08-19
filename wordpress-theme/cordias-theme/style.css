@@ -1,0 +1,31 @@
+/*
+Theme Name: Cordias Cooperative
+Theme URI: 
+Author: Your Name
+Author URI: 
+Description: A custom theme for Cordias Cooperative, migrated from React.
+Version: 1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: cordias
+*/
+
+/* Custom CSS to replace some Tailwind base styles if needed, but Tailwind CDN handles most */
+:root {
+  --primary: #1A3622;
+  --secondary: #D4AF37;
+  --base: #F8F9F5;
+  --ink: #1A1A1A;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  background-color: var(--base);
+  color: var(--ink);
+}
+
+/* Base selection colors */
+::selection {
+  background-color: var(--secondary);
+  color: white;
+}
